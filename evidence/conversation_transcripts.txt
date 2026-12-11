@@ -1,0 +1,226 @@
+# Actual conversation transcripts
+
+Execution environment: Local development computer; NOT BITS Prayogshala
+First repetition of five; all data synthetic. Each scenario starts with a fresh database.
+
+## UC1: Register batch through clarification
+
+Setup turns (not timed):
+
+Measured conversation:
+
+User: Create batch HB-001
+Bot [clarification]: Which crop is this batch growing? Example: lettuce.
+
+User: lettuce
+Bot [clarification]: What was the planting date? Use YYYY-MM-DD.
+
+User: 2026-11-01
+Bot [clarification]: Which growing zone? Example: Z1.
+
+User: Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+## UC2: Record conditions using remembered batch
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+Measured conversation:
+
+User: Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Bot [success]: Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.
+
+User: Show it
+Bot [read_only]: {
+  "id": "HB-001",
+  "crop": "lettuce",
+  "planted": "2026-11-01",
+  "zone": "Z1",
+  "status": "active",
+  "observations": [
+    {
+      "id": 1,
+      "batch_id": "HB-001",
+      "observed": "2026-11-10",
+      "ph": 6.1,
+      "ec": 1.4,
+      "temp": 22.0,
+      "flags": "[]"
+    }
+  ],
+  "harvests": []
+}
+
+## UC3: Preserve harvest-to-batch lineage
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+User: Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Bot [success]: Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.
+
+Measured conversation:
+
+User: Harvest 2.5 kg on 2026-11-20 lot H-001
+Bot [success]: Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved.
+
+User: Trace harvest H-001
+Bot [read_only]: {
+  "harvest": {
+    "id": "H-001",
+    "batch_id": "HB-001",
+    "harvested": "2026-11-20",
+    "kg": 2.5
+  },
+  "batch": {
+    "id": "HB-001",
+    "crop": "lettuce",
+    "planted": "2026-11-01",
+    "zone": "Z1",
+    "status": "active"
+  },
+  "observations_on_or_before_harvest": [
+    {
+      "id": 1,
+      "batch_id": "HB-001",
+      "observed": "2026-11-10",
+      "ph": 6.1,
+      "ec": 1.4,
+      "temp": 22.0,
+      "flags": "[]"
+    }
+  ]
+}
+
+## UC4: Flag and retain unusual condition reading
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+Measured conversation:
+
+User: Record pH 8 on 2026-11-10
+Bot [success]: Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5
+
+## UC5: List batches and inspect a selected batch
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+User: Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-002 in the local database.
+
+Measured conversation:
+
+User: List batches
+Bot [read_only]: [
+  {
+    "id": "HB-001",
+    "crop": "lettuce",
+    "planted": "2026-11-01",
+    "zone": "Z1",
+    "status": "active"
+  },
+  {
+    "id": "HB-002",
+    "crop": "basil",
+    "planted": "2026-11-01",
+    "zone": "Z1",
+    "status": "active"
+  }
+]
+
+User: Show batch HB-001
+Bot [read_only]: {
+  "id": "HB-001",
+  "crop": "lettuce",
+  "planted": "2026-11-01",
+  "zone": "Z1",
+  "status": "active",
+  "observations": [],
+  "harvests": []
+}
+
+## UC6: Confirm closure using remembered batch
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+Measured conversation:
+
+User: Close it
+Bot [pending_approval]: Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred.
+
+User: yes
+Bot [success]: Closed batch HB-001 in the local synthetic database.
+
+## NE1: Recover from invalid numeric input
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+Measured conversation:
+
+User: Record observation ph=bad ec=1.4 temp=22 date=2026-11-10
+Bot [failed]: No action completed: ph must be a number. Correct the input, or type cancel.
+
+User: Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Bot [success]: Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.
+
+## NE2: Decline unsupported actuator action
+
+Setup turns (not timed):
+
+Measured conversation:
+
+User: Turn on the nutrient pump
+Bot [unsupported]: I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken.
+
+## NE3: Reject observation for unknown batch
+
+Setup turns (not timed):
+
+Measured conversation:
+
+User: Record observation batch=HB-999 ph=6.1 date=2026-11-10
+Bot [failed]: No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel.
+
+## NE4: Prevent duplicate harvest-lot overwrite
+
+Setup turns (not timed):
+
+User: Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.
+
+User: Harvest 2.5 kg on 2026-11-20 lot H-001
+Bot [success]: Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved.
+
+Measured conversation:
+
+User: Harvest 9 kg on 2026-11-20 lot H-001
+Bot [failed]: No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged.
+
+## NE5: Cancel incomplete batch without writing
+
+Setup turns (not timed):
+
+Measured conversation:
+
+User: Create batch HB-001
+Bot [clarification]: Which crop is this batch growing? Example: lettuce.
+
+User: cancel
+Bot [cancelled]: Pending request cancelled.

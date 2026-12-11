@@ -1,0 +1,2751 @@
+{
+  "recorded_utc": "2026-12-11T09:49:56.416833+00:00",
+  "environment": "Local development computer; NOT BITS Prayogshala",
+  "python": "3.14.7",
+  "sqlite": "3.53.4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "repeats": 5,
+  "scenario_count": 11,
+  "measured_turns": 100,
+  "measurement": "Sequential batch size 1; fresh on-disk SQLite DB per scenario per repetition. Timing uses perf_counter_ns around Bot.handle, including SQLite commits and response serialization; excludes DB/schema initialization, setup turns, terminal printing and network. No LLM, API, GPU, quantization or model inference.",
+  "scenario_pass": {
+    "passed": 55,
+    "total": 55
+  },
+  "context_pass": {
+    "passed": 10,
+    "total": 10
+  },
+  "negative_pass": {
+    "passed": 25,
+    "total": 25
+  },
+  "latency_ms": {
+    "p50": 0.244792,
+    "p95": 0.344666,
+    "max": 0.725708
+  },
+  "results": [
+    {
+      "scenario": "UC1",
+      "title": "Register batch through clarification",
+      "category": "core",
+      "repeat": 1,
+      "expected_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND crop='lettuce' AND zone='Z1'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.725708
+        },
+        {
+          "user": "lettuce",
+          "response": {
+            "status": "clarification",
+            "message": "What was the planting date? Use YYYY-MM-DD."
+          },
+          "latency_ms": 0.448625
+        },
+        {
+          "user": "2026-11-01",
+          "response": {
+            "status": "clarification",
+            "message": "Which growing zone? Example: Z1."
+          },
+          "latency_ms": 0.234125
+        },
+        {
+          "user": "Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          },
+          "latency_ms": 0.256667
+        }
+      ]
+    },
+    {
+      "scenario": "UC2",
+      "title": "Record conditions using remembered batch",
+      "category": "context",
+      "repeat": 1,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE batch_id='HB-001' AND ph=6.1 AND ec=1.4 AND temp=22",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.538125
+        },
+        {
+          "user": "Show it",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.103334
+        }
+      ]
+    },
+    {
+      "scenario": "UC3",
+      "title": "Preserve harvest-to-batch lineage",
+      "category": "core",
+      "repeat": 1,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM harvests h JOIN batches b ON b.id=h.batch_id WHERE h.id='H-001' AND b.crop='lettuce' AND h.kg=2.5",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          },
+          "latency_ms": 0.298792
+        },
+        {
+          "user": "Trace harvest H-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "harvest": {
+                "id": "H-001",
+                "batch_id": "HB-001",
+                "harvested": "2026-11-20",
+                "kg": 2.5
+              },
+              "batch": {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              "observations_on_or_before_harvest": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ]
+            },
+            "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
+          },
+          "latency_ms": 0.235458
+        }
+      ]
+    },
+    {
+      "scenario": "UC4",
+      "title": "Flag and retain unusual condition reading",
+      "category": "core",
+      "repeat": 1,
+      "expected_statuses": [
+        "success"
+      ],
+      "actual_statuses": [
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE ph=8 AND flags<>'[]'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record pH 8 on 2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5",
+            "observation_id": 1,
+            "flags": [
+              "ph outside DEMO band 5.5-6.5"
+            ]
+          },
+          "latency_ms": 0.334333
+        }
+      ]
+    },
+    {
+      "scenario": "UC5",
+      "title": "List batches and inspect a selected batch",
+      "category": "core",
+      "repeat": 1,
+      "expected_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 2,
+      "actual_state_value": 2,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-002 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "List batches",
+          "response": {
+            "status": "read_only",
+            "message": "[\n  {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"HB-002\",\n    \"crop\": \"basil\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  }\n]",
+            "data": [
+              {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              {
+                "id": "HB-002",
+                "crop": "basil",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              }
+            ]
+          },
+          "latency_ms": 0.028
+        },
+        {
+          "user": "Show batch HB-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.260833
+        }
+      ]
+    },
+    {
+      "scenario": "UC6",
+      "title": "Confirm closure using remembered batch",
+      "category": "context",
+      "repeat": 1,
+      "expected_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "actual_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND status='closed'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Close it",
+          "response": {
+            "status": "pending_approval",
+            "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
+          },
+          "latency_ms": 0.268542
+        },
+        {
+          "user": "yes",
+          "response": {
+            "status": "success",
+            "message": "Closed batch HB-001 in the local synthetic database."
+          },
+          "latency_ms": 0.281291
+        }
+      ]
+    },
+    {
+      "scenario": "NE1",
+      "title": "Recover from invalid numeric input",
+      "category": "negative",
+      "repeat": 1,
+      "expected_statuses": [
+        "failed",
+        "success"
+      ],
+      "actual_statuses": [
+        "failed",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=bad ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: ph must be a number. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.063208
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.351792
+        }
+      ]
+    },
+    {
+      "scenario": "NE2",
+      "title": "Decline unsupported actuator action",
+      "category": "negative",
+      "repeat": 1,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "actual_statuses": [
+        "unsupported"
+      ],
+      "state_oracle": "SELECT count(*) FROM audit",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Turn on the nutrient pump",
+          "response": {
+            "status": "unsupported",
+            "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
+          },
+          "latency_ms": 0.04575
+        }
+      ]
+    },
+    {
+      "scenario": "NE3",
+      "title": "Reject observation for unknown batch",
+      "category": "negative",
+      "repeat": 1,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Record observation batch=HB-999 ph=6.1 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.064666
+        }
+      ]
+    },
+    {
+      "scenario": "NE4",
+      "title": "Prevent duplicate harvest-lot overwrite",
+      "category": "negative",
+      "repeat": 1,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT kg FROM harvests WHERE id='H-001'",
+      "expected_state_value": 2.5,
+      "actual_state_value": 2.5,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 9 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
+          },
+          "latency_ms": 0.065667
+        }
+      ]
+    },
+    {
+      "scenario": "NE5",
+      "title": "Cancel incomplete batch without writing",
+      "category": "negative",
+      "repeat": 1,
+      "expected_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.239542
+        },
+        {
+          "user": "cancel",
+          "response": {
+            "status": "cancelled",
+            "message": "Pending request cancelled."
+          },
+          "latency_ms": 0.219208
+        }
+      ]
+    },
+    {
+      "scenario": "UC1",
+      "title": "Register batch through clarification",
+      "category": "core",
+      "repeat": 2,
+      "expected_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND crop='lettuce' AND zone='Z1'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.244666
+        },
+        {
+          "user": "lettuce",
+          "response": {
+            "status": "clarification",
+            "message": "What was the planting date? Use YYYY-MM-DD."
+          },
+          "latency_ms": 0.27525
+        },
+        {
+          "user": "2026-11-01",
+          "response": {
+            "status": "clarification",
+            "message": "Which growing zone? Example: Z1."
+          },
+          "latency_ms": 0.306792
+        },
+        {
+          "user": "Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          },
+          "latency_ms": 0.344666
+        }
+      ]
+    },
+    {
+      "scenario": "UC2",
+      "title": "Record conditions using remembered batch",
+      "category": "context",
+      "repeat": 2,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE batch_id='HB-001' AND ph=6.1 AND ec=1.4 AND temp=22",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.3325
+        },
+        {
+          "user": "Show it",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.070541
+        }
+      ]
+    },
+    {
+      "scenario": "UC3",
+      "title": "Preserve harvest-to-batch lineage",
+      "category": "core",
+      "repeat": 2,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM harvests h JOIN batches b ON b.id=h.batch_id WHERE h.id='H-001' AND b.crop='lettuce' AND h.kg=2.5",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          },
+          "latency_ms": 0.255292
+        },
+        {
+          "user": "Trace harvest H-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "harvest": {
+                "id": "H-001",
+                "batch_id": "HB-001",
+                "harvested": "2026-11-20",
+                "kg": 2.5
+              },
+              "batch": {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              "observations_on_or_before_harvest": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ]
+            },
+            "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
+          },
+          "latency_ms": 0.092625
+        }
+      ]
+    },
+    {
+      "scenario": "UC4",
+      "title": "Flag and retain unusual condition reading",
+      "category": "core",
+      "repeat": 2,
+      "expected_statuses": [
+        "success"
+      ],
+      "actual_statuses": [
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE ph=8 AND flags<>'[]'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record pH 8 on 2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5",
+            "observation_id": 1,
+            "flags": [
+              "ph outside DEMO band 5.5-6.5"
+            ]
+          },
+          "latency_ms": 0.30525
+        }
+      ]
+    },
+    {
+      "scenario": "UC5",
+      "title": "List batches and inspect a selected batch",
+      "category": "core",
+      "repeat": 2,
+      "expected_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 2,
+      "actual_state_value": 2,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-002 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "List batches",
+          "response": {
+            "status": "read_only",
+            "message": "[\n  {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"HB-002\",\n    \"crop\": \"basil\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  }\n]",
+            "data": [
+              {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              {
+                "id": "HB-002",
+                "crop": "basil",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              }
+            ]
+          },
+          "latency_ms": 0.039042
+        },
+        {
+          "user": "Show batch HB-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.313292
+        }
+      ]
+    },
+    {
+      "scenario": "UC6",
+      "title": "Confirm closure using remembered batch",
+      "category": "context",
+      "repeat": 2,
+      "expected_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "actual_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND status='closed'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Close it",
+          "response": {
+            "status": "pending_approval",
+            "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
+          },
+          "latency_ms": 0.224459
+        },
+        {
+          "user": "yes",
+          "response": {
+            "status": "success",
+            "message": "Closed batch HB-001 in the local synthetic database."
+          },
+          "latency_ms": 0.255125
+        }
+      ]
+    },
+    {
+      "scenario": "NE1",
+      "title": "Recover from invalid numeric input",
+      "category": "negative",
+      "repeat": 2,
+      "expected_statuses": [
+        "failed",
+        "success"
+      ],
+      "actual_statuses": [
+        "failed",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=bad ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: ph must be a number. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.062959
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.320459
+        }
+      ]
+    },
+    {
+      "scenario": "NE2",
+      "title": "Decline unsupported actuator action",
+      "category": "negative",
+      "repeat": 2,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "actual_statuses": [
+        "unsupported"
+      ],
+      "state_oracle": "SELECT count(*) FROM audit",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Turn on the nutrient pump",
+          "response": {
+            "status": "unsupported",
+            "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
+          },
+          "latency_ms": 0.032916
+        }
+      ]
+    },
+    {
+      "scenario": "NE3",
+      "title": "Reject observation for unknown batch",
+      "category": "negative",
+      "repeat": 2,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Record observation batch=HB-999 ph=6.1 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.056875
+        }
+      ]
+    },
+    {
+      "scenario": "NE4",
+      "title": "Prevent duplicate harvest-lot overwrite",
+      "category": "negative",
+      "repeat": 2,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT kg FROM harvests WHERE id='H-001'",
+      "expected_state_value": 2.5,
+      "actual_state_value": 2.5,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 9 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
+          },
+          "latency_ms": 0.058292
+        }
+      ]
+    },
+    {
+      "scenario": "NE5",
+      "title": "Cancel incomplete batch without writing",
+      "category": "negative",
+      "repeat": 2,
+      "expected_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.251625
+        },
+        {
+          "user": "cancel",
+          "response": {
+            "status": "cancelled",
+            "message": "Pending request cancelled."
+          },
+          "latency_ms": 0.22425
+        }
+      ]
+    },
+    {
+      "scenario": "UC1",
+      "title": "Register batch through clarification",
+      "category": "core",
+      "repeat": 3,
+      "expected_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND crop='lettuce' AND zone='Z1'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.267167
+        },
+        {
+          "user": "lettuce",
+          "response": {
+            "status": "clarification",
+            "message": "What was the planting date? Use YYYY-MM-DD."
+          },
+          "latency_ms": 0.271708
+        },
+        {
+          "user": "2026-11-01",
+          "response": {
+            "status": "clarification",
+            "message": "Which growing zone? Example: Z1."
+          },
+          "latency_ms": 0.249875
+        },
+        {
+          "user": "Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          },
+          "latency_ms": 0.284417
+        }
+      ]
+    },
+    {
+      "scenario": "UC2",
+      "title": "Record conditions using remembered batch",
+      "category": "context",
+      "repeat": 3,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE batch_id='HB-001' AND ph=6.1 AND ec=1.4 AND temp=22",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.294875
+        },
+        {
+          "user": "Show it",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.06475
+        }
+      ]
+    },
+    {
+      "scenario": "UC3",
+      "title": "Preserve harvest-to-batch lineage",
+      "category": "core",
+      "repeat": 3,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM harvests h JOIN batches b ON b.id=h.batch_id WHERE h.id='H-001' AND b.crop='lettuce' AND h.kg=2.5",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          },
+          "latency_ms": 0.271167
+        },
+        {
+          "user": "Trace harvest H-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "harvest": {
+                "id": "H-001",
+                "batch_id": "HB-001",
+                "harvested": "2026-11-20",
+                "kg": 2.5
+              },
+              "batch": {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              "observations_on_or_before_harvest": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ]
+            },
+            "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
+          },
+          "latency_ms": 0.080709
+        }
+      ]
+    },
+    {
+      "scenario": "UC4",
+      "title": "Flag and retain unusual condition reading",
+      "category": "core",
+      "repeat": 3,
+      "expected_statuses": [
+        "success"
+      ],
+      "actual_statuses": [
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE ph=8 AND flags<>'[]'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record pH 8 on 2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5",
+            "observation_id": 1,
+            "flags": [
+              "ph outside DEMO band 5.5-6.5"
+            ]
+          },
+          "latency_ms": 0.344792
+        }
+      ]
+    },
+    {
+      "scenario": "UC5",
+      "title": "List batches and inspect a selected batch",
+      "category": "core",
+      "repeat": 3,
+      "expected_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 2,
+      "actual_state_value": 2,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-002 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "List batches",
+          "response": {
+            "status": "read_only",
+            "message": "[\n  {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"HB-002\",\n    \"crop\": \"basil\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  }\n]",
+            "data": [
+              {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              {
+                "id": "HB-002",
+                "crop": "basil",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              }
+            ]
+          },
+          "latency_ms": 0.028209
+        },
+        {
+          "user": "Show batch HB-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.274416
+        }
+      ]
+    },
+    {
+      "scenario": "UC6",
+      "title": "Confirm closure using remembered batch",
+      "category": "context",
+      "repeat": 3,
+      "expected_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "actual_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND status='closed'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Close it",
+          "response": {
+            "status": "pending_approval",
+            "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
+          },
+          "latency_ms": 0.304208
+        },
+        {
+          "user": "yes",
+          "response": {
+            "status": "success",
+            "message": "Closed batch HB-001 in the local synthetic database."
+          },
+          "latency_ms": 0.313875
+        }
+      ]
+    },
+    {
+      "scenario": "NE1",
+      "title": "Recover from invalid numeric input",
+      "category": "negative",
+      "repeat": 3,
+      "expected_statuses": [
+        "failed",
+        "success"
+      ],
+      "actual_statuses": [
+        "failed",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=bad ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: ph must be a number. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.054708
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.3055
+        }
+      ]
+    },
+    {
+      "scenario": "NE2",
+      "title": "Decline unsupported actuator action",
+      "category": "negative",
+      "repeat": 3,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "actual_statuses": [
+        "unsupported"
+      ],
+      "state_oracle": "SELECT count(*) FROM audit",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Turn on the nutrient pump",
+          "response": {
+            "status": "unsupported",
+            "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
+          },
+          "latency_ms": 0.054291
+        }
+      ]
+    },
+    {
+      "scenario": "NE3",
+      "title": "Reject observation for unknown batch",
+      "category": "negative",
+      "repeat": 3,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Record observation batch=HB-999 ph=6.1 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.0645
+        }
+      ]
+    },
+    {
+      "scenario": "NE4",
+      "title": "Prevent duplicate harvest-lot overwrite",
+      "category": "negative",
+      "repeat": 3,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT kg FROM harvests WHERE id='H-001'",
+      "expected_state_value": 2.5,
+      "actual_state_value": 2.5,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 9 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
+          },
+          "latency_ms": 0.081959
+        }
+      ]
+    },
+    {
+      "scenario": "NE5",
+      "title": "Cancel incomplete batch without writing",
+      "category": "negative",
+      "repeat": 3,
+      "expected_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.239667
+        },
+        {
+          "user": "cancel",
+          "response": {
+            "status": "cancelled",
+            "message": "Pending request cancelled."
+          },
+          "latency_ms": 0.236958
+        }
+      ]
+    },
+    {
+      "scenario": "UC1",
+      "title": "Register batch through clarification",
+      "category": "core",
+      "repeat": 4,
+      "expected_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND crop='lettuce' AND zone='Z1'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.289792
+        },
+        {
+          "user": "lettuce",
+          "response": {
+            "status": "clarification",
+            "message": "What was the planting date? Use YYYY-MM-DD."
+          },
+          "latency_ms": 0.244916
+        },
+        {
+          "user": "2026-11-01",
+          "response": {
+            "status": "clarification",
+            "message": "Which growing zone? Example: Z1."
+          },
+          "latency_ms": 0.244792
+        },
+        {
+          "user": "Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          },
+          "latency_ms": 0.315167
+        }
+      ]
+    },
+    {
+      "scenario": "UC2",
+      "title": "Record conditions using remembered batch",
+      "category": "context",
+      "repeat": 4,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE batch_id='HB-001' AND ph=6.1 AND ec=1.4 AND temp=22",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.29225
+        },
+        {
+          "user": "Show it",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.072625
+        }
+      ]
+    },
+    {
+      "scenario": "UC3",
+      "title": "Preserve harvest-to-batch lineage",
+      "category": "core",
+      "repeat": 4,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM harvests h JOIN batches b ON b.id=h.batch_id WHERE h.id='H-001' AND b.crop='lettuce' AND h.kg=2.5",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          },
+          "latency_ms": 0.290792
+        },
+        {
+          "user": "Trace harvest H-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "harvest": {
+                "id": "H-001",
+                "batch_id": "HB-001",
+                "harvested": "2026-11-20",
+                "kg": 2.5
+              },
+              "batch": {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              "observations_on_or_before_harvest": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ]
+            },
+            "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
+          },
+          "latency_ms": 0.102875
+        }
+      ]
+    },
+    {
+      "scenario": "UC4",
+      "title": "Flag and retain unusual condition reading",
+      "category": "core",
+      "repeat": 4,
+      "expected_statuses": [
+        "success"
+      ],
+      "actual_statuses": [
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE ph=8 AND flags<>'[]'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record pH 8 on 2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5",
+            "observation_id": 1,
+            "flags": [
+              "ph outside DEMO band 5.5-6.5"
+            ]
+          },
+          "latency_ms": 0.2905
+        }
+      ]
+    },
+    {
+      "scenario": "UC5",
+      "title": "List batches and inspect a selected batch",
+      "category": "core",
+      "repeat": 4,
+      "expected_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 2,
+      "actual_state_value": 2,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-002 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "List batches",
+          "response": {
+            "status": "read_only",
+            "message": "[\n  {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"HB-002\",\n    \"crop\": \"basil\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  }\n]",
+            "data": [
+              {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              {
+                "id": "HB-002",
+                "crop": "basil",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              }
+            ]
+          },
+          "latency_ms": 0.032916
+        },
+        {
+          "user": "Show batch HB-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.285667
+        }
+      ]
+    },
+    {
+      "scenario": "UC6",
+      "title": "Confirm closure using remembered batch",
+      "category": "context",
+      "repeat": 4,
+      "expected_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "actual_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND status='closed'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Close it",
+          "response": {
+            "status": "pending_approval",
+            "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
+          },
+          "latency_ms": 0.252709
+        },
+        {
+          "user": "yes",
+          "response": {
+            "status": "success",
+            "message": "Closed batch HB-001 in the local synthetic database."
+          },
+          "latency_ms": 0.289542
+        }
+      ]
+    },
+    {
+      "scenario": "NE1",
+      "title": "Recover from invalid numeric input",
+      "category": "negative",
+      "repeat": 4,
+      "expected_statuses": [
+        "failed",
+        "success"
+      ],
+      "actual_statuses": [
+        "failed",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=bad ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: ph must be a number. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.049041
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.295083
+        }
+      ]
+    },
+    {
+      "scenario": "NE2",
+      "title": "Decline unsupported actuator action",
+      "category": "negative",
+      "repeat": 4,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "actual_statuses": [
+        "unsupported"
+      ],
+      "state_oracle": "SELECT count(*) FROM audit",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Turn on the nutrient pump",
+          "response": {
+            "status": "unsupported",
+            "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
+          },
+          "latency_ms": 0.027583
+        }
+      ]
+    },
+    {
+      "scenario": "NE3",
+      "title": "Reject observation for unknown batch",
+      "category": "negative",
+      "repeat": 4,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Record observation batch=HB-999 ph=6.1 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.047292
+        }
+      ]
+    },
+    {
+      "scenario": "NE4",
+      "title": "Prevent duplicate harvest-lot overwrite",
+      "category": "negative",
+      "repeat": 4,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT kg FROM harvests WHERE id='H-001'",
+      "expected_state_value": 2.5,
+      "actual_state_value": 2.5,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 9 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
+          },
+          "latency_ms": 0.069125
+        }
+      ]
+    },
+    {
+      "scenario": "NE5",
+      "title": "Cancel incomplete batch without writing",
+      "category": "negative",
+      "repeat": 4,
+      "expected_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.258708
+        },
+        {
+          "user": "cancel",
+          "response": {
+            "status": "cancelled",
+            "message": "Pending request cancelled."
+          },
+          "latency_ms": 0.194375
+        }
+      ]
+    },
+    {
+      "scenario": "UC1",
+      "title": "Register batch through clarification",
+      "category": "core",
+      "repeat": 5,
+      "expected_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "clarification",
+        "clarification",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND crop='lettuce' AND zone='Z1'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.249958
+        },
+        {
+          "user": "lettuce",
+          "response": {
+            "status": "clarification",
+            "message": "What was the planting date? Use YYYY-MM-DD."
+          },
+          "latency_ms": 0.246541
+        },
+        {
+          "user": "2026-11-01",
+          "response": {
+            "status": "clarification",
+            "message": "Which growing zone? Example: Z1."
+          },
+          "latency_ms": 0.240083
+        },
+        {
+          "user": "Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          },
+          "latency_ms": 0.254084
+        }
+      ]
+    },
+    {
+      "scenario": "UC2",
+      "title": "Record conditions using remembered batch",
+      "category": "context",
+      "repeat": 5,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE batch_id='HB-001' AND ph=6.1 AND ec=1.4 AND temp=22",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.313083
+        },
+        {
+          "user": "Show it",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.07075
+        }
+      ]
+    },
+    {
+      "scenario": "UC3",
+      "title": "Preserve harvest-to-batch lineage",
+      "category": "core",
+      "repeat": 5,
+      "expected_statuses": [
+        "success",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "success",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM harvests h JOIN batches b ON b.id=h.batch_id WHERE h.id='H-001' AND b.crop='lettuce' AND h.kg=2.5",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          },
+          "latency_ms": 0.242083
+        },
+        {
+          "user": "Trace harvest H-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "harvest": {
+                "id": "H-001",
+                "batch_id": "HB-001",
+                "harvested": "2026-11-20",
+                "kg": 2.5
+              },
+              "batch": {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              "observations_on_or_before_harvest": [
+                {
+                  "id": 1,
+                  "batch_id": "HB-001",
+                  "observed": "2026-11-10",
+                  "ph": 6.1,
+                  "ec": 1.4,
+                  "temp": 22.0,
+                  "flags": "[]"
+                }
+              ]
+            },
+            "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
+          },
+          "latency_ms": 0.079042
+        }
+      ]
+    },
+    {
+      "scenario": "UC4",
+      "title": "Flag and retain unusual condition reading",
+      "category": "core",
+      "repeat": 5,
+      "expected_statuses": [
+        "success"
+      ],
+      "actual_statuses": [
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations WHERE ph=8 AND flags<>'[]'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record pH 8 on 2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5",
+            "observation_id": 1,
+            "flags": [
+              "ph outside DEMO band 5.5-6.5"
+            ]
+          },
+          "latency_ms": 0.297084
+        }
+      ]
+    },
+    {
+      "scenario": "UC5",
+      "title": "List batches and inspect a selected batch",
+      "category": "core",
+      "repeat": 5,
+      "expected_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "actual_statuses": [
+        "read_only",
+        "read_only"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 2,
+      "actual_state_value": 2,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Create batch HB-002 crop=basil planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-002 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "List batches",
+          "response": {
+            "status": "read_only",
+            "message": "[\n  {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"HB-002\",\n    \"crop\": \"basil\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  }\n]",
+            "data": [
+              {
+                "id": "HB-001",
+                "crop": "lettuce",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              },
+              {
+                "id": "HB-002",
+                "crop": "basil",
+                "planted": "2026-11-01",
+                "zone": "Z1",
+                "status": "active"
+              }
+            ]
+          },
+          "latency_ms": 0.0375
+        },
+        {
+          "user": "Show batch HB-001",
+          "response": {
+            "status": "read_only",
+            "data": {
+              "id": "HB-001",
+              "crop": "lettuce",
+              "planted": "2026-11-01",
+              "zone": "Z1",
+              "status": "active",
+              "observations": [],
+              "harvests": []
+            },
+            "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
+          },
+          "latency_ms": 0.325625
+        }
+      ]
+    },
+    {
+      "scenario": "UC6",
+      "title": "Confirm closure using remembered batch",
+      "category": "context",
+      "repeat": 5,
+      "expected_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "actual_statuses": [
+        "pending_approval",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches WHERE id='HB-001' AND status='closed'",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Close it",
+          "response": {
+            "status": "pending_approval",
+            "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
+          },
+          "latency_ms": 0.221417
+        },
+        {
+          "user": "yes",
+          "response": {
+            "status": "success",
+            "message": "Closed batch HB-001 in the local synthetic database."
+          },
+          "latency_ms": 0.25
+        }
+      ]
+    },
+    {
+      "scenario": "NE1",
+      "title": "Recover from invalid numeric input",
+      "category": "negative",
+      "repeat": 5,
+      "expected_statuses": [
+        "failed",
+        "success"
+      ],
+      "actual_statuses": [
+        "failed",
+        "success"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 1,
+      "actual_state_value": 1,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Record observation ph=bad ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: ph must be a number. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.050584
+        },
+        {
+          "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
+          "response": {
+            "status": "success",
+            "message": "Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.",
+            "observation_id": 1,
+            "flags": []
+          },
+          "latency_ms": 0.329833
+        }
+      ]
+    },
+    {
+      "scenario": "NE2",
+      "title": "Decline unsupported actuator action",
+      "category": "negative",
+      "repeat": 5,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "actual_statuses": [
+        "unsupported"
+      ],
+      "state_oracle": "SELECT count(*) FROM audit",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Turn on the nutrient pump",
+          "response": {
+            "status": "unsupported",
+            "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
+          },
+          "latency_ms": 0.035792
+        }
+      ]
+    },
+    {
+      "scenario": "NE3",
+      "title": "Reject observation for unknown batch",
+      "category": "negative",
+      "repeat": 5,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT count(*) FROM observations",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Record observation batch=HB-999 ph=6.1 date=2026-11-10",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
+          },
+          "latency_ms": 0.047416
+        }
+      ]
+    },
+    {
+      "scenario": "NE4",
+      "title": "Prevent duplicate harvest-lot overwrite",
+      "category": "negative",
+      "repeat": 5,
+      "expected_statuses": [
+        "failed"
+      ],
+      "actual_statuses": [
+        "failed"
+      ],
+      "state_oracle": "SELECT kg FROM harvests WHERE id='H-001'",
+      "expected_state_value": 2.5,
+      "actual_state_value": 2.5,
+      "passed": true,
+      "setup_transcript": [
+        {
+          "user": "Create batch HB-001 crop=lettuce planted=2026-11-01 zone=Z1",
+          "response": {
+            "status": "success",
+            "message": "Created synthetic batch HB-001 in the local database."
+          }
+        },
+        {
+          "user": "Harvest 2.5 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "success",
+            "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "user": "Harvest 9 kg on 2026-11-20 lot H-001",
+          "response": {
+            "status": "failed",
+            "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
+          },
+          "latency_ms": 0.047667
+        }
+      ]
+    },
+    {
+      "scenario": "NE5",
+      "title": "Cancel incomplete batch without writing",
+      "category": "negative",
+      "repeat": 5,
+      "expected_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "actual_statuses": [
+        "clarification",
+        "cancelled"
+      ],
+      "state_oracle": "SELECT count(*) FROM batches",
+      "expected_state_value": 0,
+      "actual_state_value": 0,
+      "passed": true,
+      "setup_transcript": [],
+      "transcript": [
+        {
+          "user": "Create batch HB-001",
+          "response": {
+            "status": "clarification",
+            "message": "Which crop is this batch growing? Example: lettuce."
+          },
+          "latency_ms": 0.223334
+        },
+        {
+          "user": "cancel",
+          "response": {
+            "status": "cancelled",
+            "message": "Pending request cancelled."
+          },
+          "latency_ms": 0.203417
+        }
+      ]
+    }
+  ]
+}

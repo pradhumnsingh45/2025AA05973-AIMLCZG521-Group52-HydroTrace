@@ -1,0 +1,41 @@
+test_01_create_and_persist (test_hydrotrace.HydroTraceTests.test_01_create_and_persist) ... ok
+test_02_multiturn_slot_filling (test_hydrotrace.HydroTraceTests.test_02_multiturn_slot_filling) ... ok
+test_03_context_reuse (test_hydrotrace.HydroTraceTests.test_03_context_reuse) ... ok
+test_04_complete_observation (test_hydrotrace.HydroTraceTests.test_04_complete_observation) ... ok
+test_05_out_of_band_reading_preserved (test_hydrotrace.HydroTraceTests.test_05_out_of_band_reading_preserved) ... ok
+test_06_harvest_and_lineage (test_hydrotrace.HydroTraceTests.test_06_harvest_and_lineage) ... ok
+test_07_later_observation_excluded_from_trace (test_hydrotrace.HydroTraceTests.test_07_later_observation_excluded_from_trace) ... ok
+test_08_duplicate_batch_no_overwrite (test_hydrotrace.HydroTraceTests.test_08_duplicate_batch_no_overwrite) ... ok
+test_09_duplicate_lot_no_extra_event (test_hydrotrace.HydroTraceTests.test_09_duplicate_lot_no_extra_event) ... ok
+test_10_unknown_batch (test_hydrotrace.HydroTraceTests.test_10_unknown_batch) ... ok
+test_11_invalid_number_recovery (test_hydrotrace.HydroTraceTests.test_11_invalid_number_recovery) ... ok
+test_12_nonfinite_reading (test_hydrotrace.HydroTraceTests.test_12_nonfinite_reading) ... ok
+test_13_invalid_calendar_date (test_hydrotrace.HydroTraceTests.test_13_invalid_calendar_date) ... ok
+test_14_future_date (test_hydrotrace.HydroTraceTests.test_14_future_date) ... ok
+test_15_observation_before_planting (test_hydrotrace.HydroTraceTests.test_15_observation_before_planting) ... ok
+test_16_harvest_before_planting (test_hydrotrace.HydroTraceTests.test_16_harvest_before_planting) ... ok
+test_17_negative_weight (test_hydrotrace.HydroTraceTests.test_17_negative_weight) ... ok
+test_18_close_requires_confirmation (test_hydrotrace.HydroTraceTests.test_18_close_requires_confirmation) ... ok
+test_19_cancel_close (test_hydrotrace.HydroTraceTests.test_19_cancel_close) ... ok
+test_20_closed_batch_rejects_writes (test_hydrotrace.HydroTraceTests.test_20_closed_batch_rejects_writes) ... ok
+test_21_session_isolation (test_hydrotrace.HydroTraceTests.test_21_session_isolation) ... ok
+test_22_session_survives_restart (test_hydrotrace.HydroTraceTests.test_22_session_survives_restart) ... ok
+test_23_reset_keeps_domain_records (test_hydrotrace.HydroTraceTests.test_23_reset_keeps_domain_records) ... ok
+test_24_unsupported_no_action (test_hydrotrace.HydroTraceTests.test_24_unsupported_no_action) ... ok
+test_25_ambiguous_request_no_write (test_hydrotrace.HydroTraceTests.test_25_ambiguous_request_no_write) ... ok
+test_26_missing_reading_asks_question (test_hydrotrace.HydroTraceTests.test_26_missing_reading_asks_question) ... ok
+test_27_storage_failure_no_success (test_hydrotrace.HydroTraceTests.test_27_storage_failure_no_success) ... ok
+test_28_atomic_rollback_on_audit_failure (test_hydrotrace.HydroTraceTests.test_28_atomic_rollback_on_audit_failure) ... ok
+test_29_sql_injection_stays_data (test_hydrotrace.HydroTraceTests.test_29_sql_injection_stays_data) ... ok
+test_30_foreign_key_enforced (test_hydrotrace.HydroTraceTests.test_30_foreign_key_enforced) ... ok
+test_31_unmatched_quote (test_hydrotrace.HydroTraceTests.test_31_unmatched_quote) ... ok
+test_32_empty_and_long_input (test_hydrotrace.HydroTraceTests.test_32_empty_and_long_input) ... ok
+test_33_list_batches (test_hydrotrace.HydroTraceTests.test_33_list_batches) ... ok
+test_34_pending_intent_not_silently_replaced (test_hydrotrace.HydroTraceTests.test_34_pending_intent_not_silently_replaced) ... ok
+test_35_unknown_or_conflicting_keys (test_hydrotrace.HydroTraceTests.test_35_unknown_or_conflicting_keys) ... ok
+test_36_multibatch_lineage_no_cross_contamination (test_hydrotrace.HydroTraceTests.test_36_multibatch_lineage_no_cross_contamination) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.089s
+
+OK

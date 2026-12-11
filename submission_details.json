@@ -1,0 +1,14 @@
+{
+  "coordinator": "Pending team entry",
+  "faculty_scope_status": "Pending team verification through the prescribed Taxila process",
+  "github_url": "Pending publication",
+  "stream_url": "Pending team recording and verified faculty access",
+  "institutional_execution_notes": "Pending genuine BITS Prayogshala execution and screenshots. Supplied evaluation evidence was produced on the local development computer.",
+  "members": [
+    {"name": "Pending member 1 name", "registration": "Pending", "module": "Input parsing and CLI (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
+    {"name": "Pending member 2 name", "registration": "Pending", "module": "Dialogue state and memory (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
+    {"name": "Pending member 3 name", "registration": "Pending", "module": "SQLite and traceability (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
+    {"name": "Pending member 4 name", "registration": "Pending", "module": "Testing and evaluation automation (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"}
+  ],
+  "screenshots": []
+}

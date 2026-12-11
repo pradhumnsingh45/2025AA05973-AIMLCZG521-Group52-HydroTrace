@@ -1,0 +1,256 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HydroTrace Group 52 Phase I</title><style>body{margin:0;background:#e8eef1;color:#153347;font:14px/1.5 Arial,sans-serif}.page{box-sizing:border-box;width:210mm;min-height:297mm;margin:20px auto;padding:18mm;background:white;box-shadow:0 2px 12px #bccad1}h1{font-size:29px;line-height:1.15}h2{color:#087e83;font-size:17px;margin:20px 0 8px}p{margin:10px 0}table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0}th{background:#153347;color:white;text-align:left}td,th{padding:9px;vertical-align:top;border-bottom:1px solid #d8e1e5}tr:nth-child(even){background:#f0f5f7}pre{background:#f3f6f8;padding:12px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}aside,.diagram{padding:15px;background:#eaf4f3;border:1px solid #087e83}.diagram{text-align:center;line-height:1.8}img{max-width:100%;height:auto}@media print{body{background:white}.page{margin:0;width:auto;min-height:0;box-shadow:none;padding:0;break-after:page}table,pre,aside{break-inside:avoid}@page{size:A4;margin:18mm}}</style></head><body>
+<section class="page"><h1>HydroTrace</h1>
+<p>GROUP 52  |  ASSIGNMENT 1 - PHASE I</p>
+<h2>Hydroponic crop-batch traceability coordinator</h2>
+<p>BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521</p>
+<p>System design and core implementation | Python + CLI + SQLite | 10-mark group assessment</p>
+<aside>PREPARED TECHNICAL REPORT - team identification, authentic member contributions, institutional screenshots and submission links remain pending. This document does not assert completed student ownership or BITS Prayogshala execution.</aside>
+<table><thead><tr><th>Member</th><th>Name</th><th>Registration number</th></tr></thead><tbody>
+<tr><td>1</td><td>Pending member 1 name</td><td>Pending</td></tr>
+<tr><td>2</td><td>Pending member 2 name</td><td>Pending</td></tr>
+<tr><td>3</td><td>Pending member 3 name</td><td>Pending</td></tr>
+<tr><td>4</td><td>Pending member 4 name</td><td>Pending</td></tr>
+</tbody></table>
+<p>Coordinator: Pending team entry</p>
+<h2>Abstract</h2>
+<p>HydroTrace is a bounded conversational application for recording crop batches, linking condition observations to the correct batch, recording harvest lots and retrieving harvest-to-batch lineage. A deterministic intent parser and multi-turn dialogue manager collect required fields and retain the current batch per session. SQLite persists batches, observations, harvests, session context and audit records. Actual database results determine all responses. Synthetic scenarios demonstrate clarification, context reuse, transactional integrity and graceful error recovery.</p>
+<p>Local verification: 36 automated tests; 11 scenario types repeated 5 times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used.</p>
+<p>Scope/approval status: Pending team verification through the prescribed Taxila process</p>
+</section>
+<section class="page"><h1>1. Problem, users and use cases</h1>
+<p>Manual condition notes and harvest logs can lose the connection between a growing batch and the resulting harvest. Group 52 requires observations to remain attached to crop batches and harvest-to-batch lineage to be preserved. The proposed users are hydroponic farm operators, supervisors and traceability reviewers.</p>
+<p>Expected benefit: a conversational entry point that reduces repeated batch-ID entry while making records inspectable. This prototype demonstrates record integrity; reduced operator effort or farm productivity has not been measured.</p>
+<table><thead><tr><th>ID / scenario</th><th>Example user input</th><th>Expected behavior and success criterion</th></tr></thead><tbody>
+<tr><td>UC1 Register batch</td><td>Create batch HB-001</td><td>Ask for crop, planting date and zone; create exactly one batch after all fields arrive.</td></tr>
+<tr><td>UC2 Log conditions</td><td>Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10</td><td>Reuse the selected batch; persist its reading values and event date.</td></tr>
+<tr><td>UC3 Record harvest / trace</td><td>Harvest 2.5 kg on 2026-11-20 lot H-001; Trace H-001</td><td>Persist H-001 linked to the correct batch; retrieve crop, zone and earlier observations.</td></tr>
+<tr><td>UC4 Flag reading</td><td>Record pH 8 on 2026-11-10</td><td>Retain the submitted value and show an illustrative demo-band flag.</td></tr>
+<tr><td>UC5 Inspect records</td><td>List batches; Show batch HB-001</td><td>Return stored batches and the selected batch details without mutation.</td></tr>
+<tr><td>UC6 Close batch</td><td>Close it; yes</td><td>Wait for confirmation, then close; reject new observations and harvests afterward.</td></tr>
+</tbody></table>
+<h2>Scope boundaries</h2>
+<p>Included: synthetic batch registration, observations, harvest records, lineage queries, basic context, validation and closure. Excluded: real sensors, physical crop control, automatic agronomic decisions, yield prediction, external notifications and live production deployment. Inputs use normalized dates and fixed units.</p>
+<p>The system must not claim success for a failed write. Missing information must trigger a targeted question. Unknown operations must not trigger an external action.</p>
+</section>
+<section class="page"><h1>2. Architecture and data flow</h1>
+<div class="diagram">User / CLI: one turn<br/>&#8595;<br/>Intent + slot parser<br/>&#8595;<br/>Dialogue manager + context<br/>&#8595;<br/>Validation + domain repository<br/>&#8595;<br/>SQLite: batches, observations, harvests, sessions, audit<br/><small>Missing fields: ask a question. Failure: rollback. Response: actual result.</small></div>
+<p>Figure 1. User-to-response pipeline. The CLI passes one turn to the dialogue manager. Parsed intent/slots and stored session state determine clarification or a domain call. All domain writes, audit entries and session updates commit in one transaction. A failure rolls back and yields a failed status.</p>
+<table><thead><tr><th>Component</th><th>Interface / responsibility</th><th>Implementation</th></tr></thead><tbody>
+<tr><td>CLI</td><td>Interactive/script input, startup errors, formatted output</td><td>src/hydrotrace/cli.py</td></tr>
+<tr><td>Intent/slot parser</td><td>parse(text) -&gt; intent + slots; regex and quoted key/value fields</td><td>dialogue.py: parse</td></tr>
+<tr><td>Dialogue manager</td><td>Bot.handle(text) -&gt; structured status/message; clarify, remember, confirm</td><td>dialogue.py: Bot</td></tr>
+<tr><td>Domain/repository</td><td>Validate identifiers, dates, readings and batch state; execute parameterized SQL</td><td>store.py: Store</td></tr>
+<tr><td>Persistence</td><td>Batch/observation/harvest lineage, session state and audit events</td><td>SQLite file selected by --db</td></tr>
+</tbody></table>
+<h2>Response grounding</h2>
+<p>Templates use actual method results and database rows. There is no generated statement that a sensor was changed, a notification sent or a crop treatment performed. A successful action means a local SQLite write of a synthetic record.</p>
+</section>
+<section class="page"><h1>3. Data model and technical decisions</h1>
+<table><thead><tr><th>Entity</th><th>Key fields and relationships</th></tr></thead><tbody>
+<tr><td>batches</td><td>id (PK), crop, planted, zone, status active/closed</td></tr>
+<tr><td>observations</td><td>id (PK), batch_id (FK), observed date, optional ph/ec/temp, flags JSON</td></tr>
+<tr><td>harvests</td><td>id (PK), batch_id (FK), harvested date, kg &gt; 0</td></tr>
+<tr><td>sessions</td><td>id (PK), state JSON containing most recent batch and pending action</td></tr>
+<tr><td>audit</td><td>id (PK), timestamp, action, entity ID and payload JSON</td></tr>
+</tbody></table>
+<p>Figure 2. Logical relationships: batches 1-to-many observations; batches 1-to-many harvests. Harvest lookup follows lot ID -&gt; batch ID -&gt; batch details and event-date-filtered observations. Session state does not replace domain data.</p>
+<h2>Integrity rules</h2>
+<p>Batch and lot IDs are normalized and unique. Foreign keys are enabled. The application rejects missing/closed batches, invalid calendar dates, future actual-event dates, non-finite numbers and events preceding planting. Duplicate IDs cannot overwrite stored records. A harvested lot cannot be reassigned through the application. Multiple harvest lots may belong to one batch.</p>
+<table><thead><tr><th>Choice</th><th>Why appropriate</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>Python standard library</td><td>Low setup cost; inspectable implementation</td><td>No semantic language model</td></tr>
+<tr><td>Regex and slot filling</td><td>Predictable domain actions and clarification</td><td>Limited paraphrase coverage</td></tr>
+<tr><td>SQLite</td><td>Local persistence, joins, constraints, transactions</td><td>No production access-control layer</td></tr>
+<tr><td>CLI</td><td>Matches Group 52 suggested stack; simple lab execution</td><td>Less discoverable than a GUI</td></tr>
+<tr><td>Template responses</td><td>Easy to verify against actual results</td><td>No open-ended agronomy answers</td></tr>
+</tbody></table>
+<p>No pre-trained model, hosted chatbot, agent framework or RAG pipeline is configured. The core implements project-appropriate intent handling, backend logic and multi-turn memory directly.</p>
+</section>
+<section class="page"><h1>4. Conversation design and core logic</h1>
+<h2>Intent recognition and slot collection</h2>
+<p>Supported intents are create, observe, harvest, trace, show, list and close. Regex patterns recognize bounded English requests; shlex extracts explicit fields including quoted crop names. Missing slots are requested one at a time. Unknown fields, conflicting values and malformed quotes are rejected. Unsupported requests return a fallback without mutation.</p>
+<pre>User: Create batch HB-001
+Bot:  Which crop is this batch growing? Example: lettuce.
+User: lettuce
+Bot:  What was the planting date? Use YYYY-MM-DD.
+User: 2026-11-01
+Bot:  Which growing zone? Example: Z1.
+User: Z1
+Bot:  Created synthetic batch HB-001 in the local database.</pre>
+<h2>Context and lifecycle</h2>
+<p>Each session stores the most recent batch and an incomplete action. Observe, harvest, show and close can reuse that batch. A new batch registration never silently reuses the previous ID. A different action cannot replace an incomplete one without cancellation. reset context removes conversational state while retaining farm records. Closure has a separate yes/no confirmation state.</p>
+<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>success</td><td>Actual local synthetic-record mutation completed</td></tr>
+<tr><td>read_only</td><td>Stored data/help returned; no domain mutation</td></tr>
+<tr><td>clarification</td><td>Required information missing; action not yet completed</td></tr>
+<tr><td>pending_approval</td><td>Closure awaiting user confirmation; no closure yet</td></tr>
+<tr><td>failed</td><td>Validation/storage failure; no successful mutation claimed</td></tr>
+<tr><td>unsupported / cancelled</td><td>No supported action / pending request abandoned</td></tr>
+</tbody></table>
+<p>These statuses distinguish completed, failed and pending actions. No external action simulation is represented as a real action. Full natural-language understanding and full conversation-history memory are outside Phase I scope.</p>
+</section>
+<section class="page"><h1>5. Reproduction and deployment</h1>
+<p>Deploy as a local Python process in a BITS Prayogshala terminal. A writable directory is required for persistent SQLite files. There is no server endpoint or external service to provision. The application and tests have no third-party Python dependencies; report generation is optional tooling.</p>
+<pre># From the project folder:
+python3 --version
+python3 run.py --db data/demo.db --session demo
+python3 run_tests.py
+python3 evaluate.py
+python3 run.py --db :memory: --script docs/demo_inputs.txt</pre>
+<p>Use a fresh database name for a repeated creation demo. On Windows, py can replace python3 if that is the installed launcher. Python 3.10+ is the intended baseline; only the exact runtime below was verified in this preparation run.</p>
+<table><thead><tr><th>Reproduction item</th><th>Recorded value</th></tr></thead><tbody>
+<tr><td>Unit-test environment</td><td>Local development computer; NOT BITS Prayogshala</td></tr>
+<tr><td>Scenario environment</td><td>Local development computer; NOT BITS Prayogshala</td></tr>
+<tr><td>Python / SQLite</td><td>3.14.7 / 3.53.4</td></tr>
+<tr><td>Platform / processor</td><td>macOS-27.2.1-arm64-arm-64bit-Mach-O / arm</td></tr>
+<tr><td>Evaluation recorded UTC</td><td>2026-12-11T09:49:56.416833+00:00</td></tr>
+<tr><td>Test workload</td><td>11 scenarios x 5 repeats; 100 timed turns; sequential batch size 1</td></tr>
+<tr><td>Model / quantization / inference</td><td>Not applicable; deterministic parser and domain rules; CPU-only standard Python</td></tr>
+<tr><td>Report renderer</td><td>ReportLab 5.1.3; pinned in requirements-report.txt</td></tr>
+</tbody></table>
+<h2>Measurement and deployment trade-offs</h2>
+<p>Sequential batch size 1; fresh on-disk SQLite DB per scenario per repetition. Timing uses perf_counter_ns around Bot.handle, including SQLite commits and response serialization; excludes DB/schema initialization, setup turns, terminal printing and network. No LLM, API, GPU, quantization or model inference.</p>
+<p>Local deployment avoids model/API setup and supports reproducible offline use. It trades away shared production access, authentication, monitoring and broad language coverage. Dates use the runtime host date when rejecting future actual-event records; the lab clock must be correct.</p>
+</section>
+<section class="page"><h1>6. Initial testing and measured results</h1>
+<p>Automated verification: 36 tests executed, 0 failures, 0 errors. Checks include multi-turn registration, context reuse, restart persistence, session isolation, lineage integrity, chronology, invalid numbers, closure, rollback and database failure. Full actual output: evidence/unit_tests.txt and unit_results.json.</p>
+<table><thead><tr><th>ID</th><th>Scenario</th><th>Actual statuses (repeat 1)</th><th>Result</th></tr></thead><tbody>
+<tr><td>UC1</td><td>Register batch through clarification</td><td>clarification/clarification/clarification/success</td><td>PASS</td></tr>
+<tr><td>UC2</td><td>Record conditions using remembered batch</td><td>success/read_only</td><td>PASS</td></tr>
+<tr><td>UC3</td><td>Preserve harvest-to-batch lineage</td><td>success/read_only</td><td>PASS</td></tr>
+<tr><td>UC4</td><td>Flag and retain unusual condition reading</td><td>success</td><td>PASS</td></tr>
+<tr><td>UC5</td><td>List batches and inspect a selected batch</td><td>read_only/read_only</td><td>PASS</td></tr>
+<tr><td>UC6</td><td>Confirm closure using remembered batch</td><td>pending_approval/success</td><td>PASS</td></tr>
+<tr><td>NE1</td><td>Recover from invalid numeric input</td><td>failed/success</td><td>PASS</td></tr>
+<tr><td>NE2</td><td>Decline unsupported actuator action</td><td>unsupported</td><td>PASS</td></tr>
+<tr><td>NE3</td><td>Reject observation for unknown batch</td><td>failed</td><td>PASS</td></tr>
+<tr><td>NE4</td><td>Prevent duplicate harvest-lot overwrite</td><td>failed</td><td>PASS</td></tr>
+<tr><td>NE5</td><td>Cancel incomplete batch without writing</td><td>clarification/cancelled</td><td>PASS</td></tr>
+</tbody></table>
+<h2>Metrics and interpretation</h2>
+<p>Scenario completion: 55/55 repeated scenario runs passed expected-status and stored-state assertions. Context use: 10/10 across UC2 and UC6. Negative/recovery: 25/25 across NE1-NE5. Targets for this fixed acceptance suite were 100% on each measure, because each covers a required deterministic behavior.</p>
+<p>Per-turn latency: p50 0.245 ms; p95 0.345 ms; maximum 0.726 ms across 100 timed turns. The local responsiveness objective was p95 below 1000 ms for these small synthetic records. These values exclude initialization and terminal printing and do not predict production performance.</p>
+<p>Expected statuses, actual responses, SQL state oracles and all five repetitions are recorded in evidence/scenario_results.json. These are small authored acceptance tests, not independent estimates of unrestricted language accuracy or real-farm safety. No unmeasured accuracy claim is made.</p>
+</section>
+<section class="page"><h1>7. Working conversation evidence</h1>
+<p>The following are actual first-repetition turns from the local scenario run using synthetic data. Each scenario has its own fresh database. Setup turns are included in the complete evidence file. Long JSON responses are explicitly excerpted here; full transcripts are in evidence/conversation_transcripts.txt.</p>
+<h2>UC1 - Clarification completes registration</h2>
+<pre>User: Create batch HB-001
+Bot [clarification]: Which crop is this batch growing? Example: lettuce.
+User: lettuce
+Bot [clarification]: What was the planting date? Use YYYY-MM-DD.
+User: 2026-11-01
+Bot [clarification]: Which growing zone? Example: Z1.
+User: Z1
+Bot [success]: Created synthetic batch HB-001 in the local database.</pre>
+<h2>UC2 - An earlier batch is used without repeating its ID</h2>
+<p>Setup: HB-001 was created in the same session. The following observation request omits the batch ID, and the stored-state assertion verifies batch_id=HB-001.</p>
+<pre>User: Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Bot [success]: Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.</pre>
+<h2>UC3 - Harvest is linked to the correct batch</h2>
+<p>Setup: HB-001 and its November 10 observation exist. The harvest request reuses session context; trace follows its stored foreign key.</p>
+<pre>User: Harvest 2.5 kg on 2026-11-20 lot H-001
+Bot [success]: Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved.
+User: Trace harvest H-001
+Bot [read_only] data excerpt:
+{
+  &quot;id&quot;: &quot;H-001&quot;,
+  &quot;batch_id&quot;: &quot;HB-001&quot;,
+  &quot;harvested&quot;: &quot;2026-11-20&quot;,
+  &quot;kg&quot;: 2.5
+}</pre>
+</section>
+<section class="page"><h1>8. Inspection, negative tests and recovery</h1>
+<h2>UC4 - Preserve and flag an unusual reading</h2>
+<pre>User: Record pH 8 on 2026-11-10
+Bot [success]: Saved observation 1 for HB-001. ph outside DEMO band 5.5-6.5</pre>
+<h2>UC5 - Inspect a selected record</h2>
+<p>Setup: HB-001 (lettuce) and HB-002 (basil) exist. List batches returned two records; the selected detail response is excerpted below.</p>
+<pre>User: Show batch HB-001
+Bot [read_only] data excerpt:
+{
+  &quot;id&quot;: &quot;HB-001&quot;,
+  &quot;crop&quot;: &quot;lettuce&quot;,
+  &quot;zone&quot;: &quot;Z1&quot;
+}</pre>
+<h2>NE1 - Invalid input does not crash the application</h2>
+<pre>User: Record observation ph=bad ec=1.4 temp=22 date=2026-11-10
+Bot [failed]: No action completed: ph must be a number. Correct the input, or type cancel.
+User: Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Bot [success]: Saved observation 1 for HB-001. Within illustrative DEMO bands; this is not a crop-health assessment.</pre>
+<h2>NE2 - Unsupported action cannot become a false success</h2>
+<pre>User: Turn on the nutrient pump
+Bot [unsupported]: I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken.</pre>
+<p>Additional safeguards verified by automated tests: failed audit insertion rolls back the corresponding domain write; a closed database returns failed; duplicate harvest lots cannot overwrite weights; observations after a harvest date are excluded from that harvest trace. Closure remains pending until an explicit yes.</p>
+</section>
+<section class="page"><h1>9. Limitations, governance and Phase II</h1>
+<h2>Current limitations and known constraints</h2>
+<p>The parser supports a bounded command language, not arbitrary English. Ambiguous requests usually trigger slot questions or fallback; there is no confidence-calibrated semantic interpretation. Each session remembers only one most recent batch and one pending action, not a complete conversation. Unsupported wording may need rephrasing using help.</p>
+<p>Observation flags use synthetic demo bands: pH 5.5-6.5, EC 1.0-2.5 mS/cm and temperature 18-26 C. They exercise validation/flagging logic only. They are not crop-specific, experimentally validated or authoritative horticultural recommendations. A normal-band response is not a crop-health assessment.</p>
+<p>There is no harvest mass balance, yield forecasting, sensor calibration check or automatic agronomic intervention. Batches can have multiple harvests and are closed manually. Event-date filtering excludes later observations, but backdated records added later can appear in a trace; this is not a historical as-known-at-the-time view.</p>
+<p>SQLite constraints protect relational links through the application, but anyone with file access can modify the database. Audit records are not tamper-proof. Session IDs are not access control. Role-based approval, authentication, migrations, concurrent-load validation, retention controls and production observability are not implemented.</p>
+<h2>Data and action boundaries</h2>
+<p>Only synthetic farm data is supplied; no credentials or private personal records are needed. SQL is parameterized. The application cannot invoke a pump, send a message or call an external API. User confirmation is required for closure, but it is not a supervisor-authorization system.</p>
+<h2>Proposed Phase II extension - approval required</h2>
+<table><thead><tr><th>Extension</th><th>Proposed implementation and evaluation</th></tr></thead><tbody>
+<tr><td>Sensor ingestion</td><td>Import authorized readings with batch/device mapping, timestamps, duplicate detection and quality flags.</td></tr>
+<tr><td>Batch analytics</td><td>Visualize event-date trends and harvest summaries; validate aggregation and lineage.</td></tr>
+<tr><td>Knowledge retrieval</td><td>Retrieve approved crop-protocol passages with citations; evaluate groundedness and abstention.</td></tr>
+<tr><td>Notifications</td><td>Add explicitly simulated or authorized tools with clear outcome states and retry/idempotency tests.</td></tr>
+</tbody></table>
+<p>Maintain the same repository and preserve the submitted Phase I snapshot. Submit the intended extension through the prescribed process and obtain faculty approval before implementing Phase II.</p>
+</section>
+<section class="page"><h1>10. Individual work and demonstration plan</h1>
+<aside>The initial application, tests, docs and report were AI-assisted/generated. The matrix below is not completed student ownership evidence. Each member must make, understand, test and demonstrate genuine technical work; actual commits and timestamps must be added.</aside>
+<table><thead><tr><th>Member</th><th>Module allocation</th><th>Actual contribution</th><th>Commit IDs</th><th>Video time</th></tr></thead><tbody>
+<tr><td>1</td><td>Input parsing and CLI (proposed)</td><td>Pending genuine member contribution</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>2</td><td>Dialogue state and memory (proposed)</td><td>Pending genuine member contribution</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>3</td><td>SQLite and traceability (proposed)</td><td>Pending genuine member contribution</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>4</td><td>Testing and evaluation automation (proposed)</td><td>Pending genuine member contribution</td><td>Pending</td><td>Pending</td></tr>
+</tbody></table>
+<h2>Planned 16-minute Microsoft Stream recording</h2>
+<table><thead><tr><th>Time budget</th><th>Presenter and execution evidence</th></tr></thead><tbody>
+<tr><td>00:00-01:00</td><td>Coordinator: identify all four members, problem and synthetic scope.</td></tr>
+<tr><td>01:00-04:00</td><td>Member 1: startup, input/parser code, supported input and parsing failure.</td></tr>
+<tr><td>04:00-07:00</td><td>Member 2: dialogue state, clarification, context reuse and cancellation.</td></tr>
+<tr><td>07:00-10:00</td><td>Member 3: schema, observations, harvest lineage and rejected duplicate.</td></tr>
+<tr><td>10:00-13:00</td><td>Member 4: real tests/evaluation code, fresh execution and recovery.</td></tr>
+<tr><td>13:00-16:00</td><td>All/coordinator: limitations, genuine contributions, reproducibility and Phase II proposal.</td></tr>
+</tbody></table>
+<p>Every member must identify their own actual files/functions, explain design decisions, execute their work and describe a real challenge and its resolution. The planned times above are not actual recording timestamps. The final video must be 12-20 minutes and the Stream link must open for faculty.</p>
+<h2>Member challenge/resolution fields</h2>
+<p>Member 1: Pending actual experience | Member 2: Pending actual experience | Member 3: Pending actual experience | Member 4: Pending actual experience</p>
+<p>Complete and sign the four-person contribution declaration in CONTRIBUTIONS.md after verification. Keep the report, source commits and recording consistent.</p>
+</section>
+<section class="page"><h1>11. Institutional evidence and submission links</h1>
+<p>Pending genuine BITS Prayogshala execution and screenshots. Supplied evaluation evidence was produced on the local development computer.</p>
+<p>Supplied local logs and transcripts are genuine executions, but they do not replace the mandatory BITS Prayogshala screenshots or individual demonstrations.</p>
+<table><thead><tr><th>Required institutional capture</th><th>Current evidence status</th></tr></thead><tbody>
+<tr><td>P1 Environment / version</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+<tr><td>P2 Code structure / startup</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+<tr><td>P3 Multi-turn batch / observation</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+<tr><td>P4 Harvest / lineage query</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+<tr><td>P5 Invalid input / recovery</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+<tr><td>P6 Automated tests / evaluation</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
+</tbody></table>
+<aside>No institutional screenshots, student execution or completed video have been fabricated. Add actual images with captions to submission_details.json and rebuild this report.</aside>
+<h2>Submission links and approval status</h2>
+<p>GitHub repository: Pending publication</p>
+<p>Microsoft Stream: Pending team recording and verified faculty access</p>
+<p>Scope/approval record: Pending team verification through the prescribed Taxila process</p>
+<p>The local assignment-1 scaffold tag is not proof of a published GitHub repository or final student submission. Preserve an authentic final Phase I snapshot after team changes and evidence have been reviewed.</p>
+</section>
+<section class="page"><h1>12. References, AI disclosure and final checks</h1>
+<h2>Sources</h2>
+<p>[1] BITS Pilani WILP, Conversational AI, S1-26_AIMLCZG521, Assignment 1 - Phase I brief supplied by the user. Appendix A, Group 52 defines the hydroponic crop-batch traceability topic. Pages 1-4 define D1-D5, reproducibility, team evidence and submission requirements. No due date is specified in the supplied brief.</p>
+<p>[2] Python documentation, sqlite3 - DB-API 2.0 interface for SQLite databases. https://docs.python.org/3/library/sqlite3.html</p>
+<p>[3] Python documentation, unittest - Unit testing framework. https://docs.python.org/3/library/unittest.html</p>
+<p>[4] Python documentation, shlex - Simple lexical analysis. https://docs.python.org/3/library/shlex.html</p>
+<p>[5] SQLite, Foreign Key Support. https://www.sqlite.org/foreignkeys.html</p>
+<p>Official technical sources were consulted on 11 December 2026. They support storage, parameterized queries, testing and lexical parsing. No external farm dataset, crop protocol or agronomic threshold source was used.</p>
+<h2>AI assistance</h2>
+<p>OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, and ran local validation. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.</p>
+<h2>Required before submission</h2>
+<p>Complete four-member identity and authentic contribution evidence; run and capture the application in BITS Prayogshala; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.</p>
+<p>Submit the report as Group_52_A1_PhaseI_Report.pdf with the required repository/video links and supporting evidence. docs/SUBMISSION_CHECKLIST.md contains the detailed completion sequence.</p>
+</section>
+</body></html>

@@ -1,0 +1,156 @@
+{
+  "execution_environment": "Local development computer; NOT BITS Prayogshala",
+  "recorded_utc": "2026-12-11T09:49:56.223290+00:00",
+  "python": "3.14.7",
+  "sqlite": "3.53.4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "tests_run": 36,
+  "failures": 0,
+  "errors": 0,
+  "results": [
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_01_create_and_persist",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_02_multiturn_slot_filling",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_03_context_reuse",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_04_complete_observation",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_05_out_of_band_reading_preserved",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_06_harvest_and_lineage",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_07_later_observation_excluded_from_trace",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_08_duplicate_batch_no_overwrite",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_09_duplicate_lot_no_extra_event",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_10_unknown_batch",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_11_invalid_number_recovery",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_12_nonfinite_reading",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_13_invalid_calendar_date",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_14_future_date",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_15_observation_before_planting",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_16_harvest_before_planting",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_17_negative_weight",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_18_close_requires_confirmation",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_19_cancel_close",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_20_closed_batch_rejects_writes",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_21_session_isolation",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_22_session_survives_restart",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_23_reset_keeps_domain_records",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_24_unsupported_no_action",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_25_ambiguous_request_no_write",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_26_missing_reading_asks_question",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_27_storage_failure_no_success",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_28_atomic_rollback_on_audit_failure",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_29_sql_injection_stays_data",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_30_foreign_key_enforced",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_31_unmatched_quote",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_32_empty_and_long_input",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_33_list_batches",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_34_pending_intent_not_silently_replaced",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_35_unknown_or_conflicting_keys",
+      "result": "PASS"
+    },
+    {
+      "test": "test_hydrotrace.HydroTraceTests.test_36_multibatch_lineage_no_cross_contamination",
+      "result": "PASS"
+    }
+  ]
+}

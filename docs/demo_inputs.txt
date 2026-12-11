@@ -1,0 +1,20 @@
+# Synthetic end-to-end demo. Run against a NEW database; dates are November 2026.
+Create batch HB-001
+lettuce
+2026-11-01
+Z1
+Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10
+Show it
+Record pH 8.0 on 2026-11-12
+Harvest 2.5 kg on 2026-11-20 lot H-001
+Trace harvest H-001
+Create batch HB-002 crop=basil planted=2026-11-02 zone=Z2
+Record observation batch=HB-001 ph=bad date=2026-11-15
+Record observation batch=HB-001 ph=6.2 date=2026-11-15
+Harvest 1.2 kg from HB-002 on 2026-11-21 lot H-002
+Trace H-002
+Close batch HB-001
+yes
+Harvest 1 kg from HB-001 on 2026-11-22 lot H-003
+Turn on the nutrient pump
+List batches
