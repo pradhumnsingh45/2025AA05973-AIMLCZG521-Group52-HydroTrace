@@ -67,7 +67,7 @@ page('HydroTrace',
      sub('Hydroponic crop-batch traceability coordinator'),
      p('BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521'),
      p('System design and core implementation | Python + CLI + SQLite | 10-mark group assessment'),
-     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Pradhumn Singh identification is included. The remaining group roster, authentic personal contribution evidence, demonstration and submission links remain pending.'),
+     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Pradhumn Singh identification is included. The remaining group roster, authentic personal contribution evidence, demonstration and Microsoft Stream link remain pending.'),
      table(['Name', 'Registration number'],
            [[m['name'], m['registration']] for m in members], [270, 215]),
      p('Email: ' + ', '.join(m.get('email', '') for m in members if m.get('email'))),
@@ -277,9 +277,10 @@ else:
 page('11. Institutional evidence and submission links', *evidence_blocks,
      sub('Submission links and approval status'),
      p('GitHub repository: ' + details['github_url']),
+     p('Repository visibility: ' + details.get('repository_visibility', 'Not recorded') + '. ' + details.get('faculty_repository_access', 'Verify faculty access before submission.')),
      p('Microsoft Stream: ' + details['stream_url']),
      p('Scope/approval record: ' + details['faculty_scope_status']),
-     p('The local assignment-1 scaffold tag is not proof of a published GitHub repository or final student submission. Preserve an authentic final Phase I snapshot after team changes and evidence have been reviewed.'))
+     p('The assignment-1 tag identifies the uploaded Phase I snapshot. The initial AI-assisted scaffold is preserved as initial-ai-scaffold and the lab run as prayogshala-evidence. Personal contribution and recording evidence remain pending.'))
 for i, shot in enumerate(screens):
     path = (ROOT / shot['path']).resolve()
     path.relative_to(ROOT.resolve())
@@ -298,7 +299,7 @@ page('12. References, AI disclosure and final checks',
      sub('AI assistance'),
      p('OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, ran local validation, and operated the user-opened Prayogshala JupyterLab to run tests and capture screenshots. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.'),
      sub('Required before submission'),
-     p('Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
+     p('Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; verify faculty access to the private GitHub repository and the assignment-1 snapshot; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
      p('Submit the report as Group_52_A1_PhaseI_Report.pdf with the required repository/video links and supporting evidence. docs/SUBMISSION_CHECKLIST.md contains the detailed completion sequence.'))
 
 
@@ -328,7 +329,12 @@ def architecture():
 
 
 def para(text, style='ReportBody'):
-    return Paragraph(escape(str(text)).replace('\n', '<br/>'), styles[style])
+    value = escape(str(text)).replace('\n', '<br/>')
+    url = details.get('github_url', '')
+    if url.startswith('https://github.com/') and url in str(text):
+        safe_url = escape(url, {'\"': '&quot;'})
+        value = value.replace(escape(url), '<link href=\"' + safe_url + '\" color=\"#087e83\">' + escape(url) + '</link>')
+    return Paragraph(value, styles[style])
 
 
 def pdf_table(block):
@@ -371,7 +377,11 @@ for index, (title, blocks) in enumerate(pages):
         if kind in ('p', 'h2'):
             story.append(para(block[1], 'ReportH2' if kind == 'h2' else 'ReportBody'))
             tag = 'h2' if kind == 'h2' else 'p'
-            hs.append(f'<{tag}>' + html.escape(block[1]) + f'</{tag}>')
+            body = html.escape(block[1])
+            url = details.get('github_url', '')
+            if url.startswith('https://github.com/') and url in block[1]:
+                body = body.replace(html.escape(url), '<a href=\"' + html.escape(url, quote=True) + '\">' + html.escape(url) + '</a>')
+            hs.append(f'<{tag}>' + body + f'</{tag}>')
         elif kind == 'note':
             t = Table([[para(block[1], 'SmallBody')]], colWidths=[485])
             t.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,-1), LIGHT),

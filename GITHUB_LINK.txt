@@ -1,1 +1,5 @@
-Pending: publish the reviewed team repository with authentic contribution history, then paste its real URL here and in submission_details.json. The supplied local bundle is not a GitHub URL.
+https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace
+
+Visibility: private. Owner access verified. Faculty access must be granted and verified before submission.
+Branch: main
+Phase I snapshot tag: assignment-1

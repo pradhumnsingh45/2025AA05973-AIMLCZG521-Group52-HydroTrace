@@ -122,9 +122,13 @@ python3 -m venv .venv
 
 The report renderer is optional tooling; the application remains dependency-free. Replace pending evidence sections only with authentic evidence. Every member must make, understand, test and demonstrate their own technical contribution. Do not treat the generated proposed module split as completed member work.
 
-## GitHub handoff
+## GitHub repository
 
-A local Git snapshot is supplied separately as a bundle, with explicitly AI-attributed scaffold and lab-evidence commits, an initial `assignment-1` scaffold tag and a `prayogshala-evidence` tag. It contains no member contribution history and is not a published GitHub repository. See `docs/GITHUB_HANDOFF.md` for cloning, team changes, publication and final tagging. Fill in the report and link files after publishing the real repository.
+Repository: [2025AA05973-AIMLCZG521-Group52-HydroTrace](https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace).
+
+The repository is **private**. The owner can access it; faculty access must be granted and verified before submitting the link. The current prepared Phase I upload is tagged `assignment-1`; `initial-ai-scaffold` preserves the starting code and `prayogshala-evidence` preserves the lab-evidence update. Commit authorship remains explicitly AI-attributed. These commits do not establish student technical contributions.
+
+Use the same repository for Phase II. See `docs/GITHUB_HANDOFF.md` for cloning, updating and handling the preserved tags. The downloadable package also includes a Git bundle for offline recovery.
 
 ## References
 

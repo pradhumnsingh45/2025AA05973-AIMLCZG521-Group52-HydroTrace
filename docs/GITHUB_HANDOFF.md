@@ -1,29 +1,27 @@
-# Local snapshot and GitHub publication
+# Published repository and Git handoff
 
-The supplied `Group_52_HydroTrace.bundle` contains AI-attributed scaffold, lab-evidence and report-detail updates on branch `main`. The original scaffold is tagged `assignment-1`; the lab-evidence update is tagged `prayogshala-evidence`. It is a local artifact, not proof of student contributions or a GitHub upload. The ZIP contains the readable source and evidence without hidden Git internals.
+Repository: https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace
 
-To recover the history, run this from the directory containing the bundle, choosing a new destination:
+Visibility: private. Owner access is verified; faculty access must be granted and verified before submission. No faculty invitation was sent because no faculty GitHub identity was supplied.
 
-```bash
-git clone Group_52_HydroTrace.bundle HydroTrace-team
-cd HydroTrace-team
-git log --oneline --decorate
-```
-
-Members should make their own reviewed changes with their actual Git identities and record real commit IDs. Keep the original AI attribution. Create a GitHub repository in the intended team account through GitHub, then replace the bundle remote with your actual URL:
+## Clone and reproduce
 
 ```bash
-git remote set-url origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
+git clone https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace.git
+cd 2025AA05973-AIMLCZG521-Group52-HydroTrace
+python3 run_tests.py
+python3 run.py
 ```
 
-After filling the team details, adding genuine evidence, running tests and regenerating the report, commit the final reviewed version. The initial tag is only a scaffold snapshot. If the initial tag has not been published, move the local tag to the actual final Phase I commit before first publication:
+Private cloning requires an authorized GitHub login. The source ZIP can be used without GitHub authentication. The supplied Group_52_HydroTrace.bundle can also be cloned offline with git clone followed by the bundle path and a new destination folder.
 
-```bash
-git tag -f assignment-1
-git push -u origin main
-git push origin assignment-1
-```
+## Preserved snapshots
 
-Do not force-update a shared/published tag without team agreement; preserve it and coordinate the final snapshot process if someone already published it. Verify that the faculty can access the repository, the README works from a fresh clone, and no private data or credentials have been committed. Use this same repository for Phase II and preserve the submitted Phase I snapshot.
+- main: current prepared project, report and actual lab evidence.
+- assignment-1: this first GitHub Phase I upload snapshot.
+- initial-ai-scaffold: original AI-assisted starting code.
+- prayogshala-evidence: actual lab-evidence update.
 
-If using the source ZIP without the bundle, initialize a repository and honestly describe the initial commit as an AI-assisted scaffold. Do not generate fake member commits or backdated ownership history.
+The commits disclose AI assistance. They are not fabricated personal/member contributions. Make genuine reviewed changes using the actual contributor identity and record the resulting commit IDs and demonstrated scope.
+
+Preserve published tags. For later changes, use normal commits and an additional version tag or the faculty-approved snapshot process; do not silently force-update a shared assignment tag. Keep this repository for Phase II. Verify report, recording, source and final submission links agree.
