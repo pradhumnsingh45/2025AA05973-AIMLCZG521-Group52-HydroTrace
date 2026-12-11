@@ -2,7 +2,7 @@
   "coordinator": "Not designated",
   "faculty_scope_status": "Pending team verification through the prescribed Taxila process",
   "github_url": "https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace",
-  "stream_url": "Pending team recording and verified faculty access",
+  "stream_url": "Video recording not provided with this submission.",
   "institutional_execution_notes": "The user opened the BITS Prayogshala JupyterLab environment. Codex uploaded the prepared project and executed it through the browser terminal. Python 3.12.3 / SQLite 3.45.1 were recorded on Linux. All 36 tests passed and all 55 repeated scenario runs passed. Nine unedited browser screenshots document startup, registration, context, flags, lineage, recovery, closure and test/evaluation results. Execution was AI-assisted; individual member demonstrations and ownership evidence remain pending. See evidence/PRAYOGSHALA_RUN.md.",
   "members": [
     {
@@ -12,7 +12,7 @@
       "module": "Personal technical scope to be confirmed after code review",
       "actual_contribution": "Pending verified personal contribution",
       "commits": "Pending personal commit evidence",
-      "video_timestamp": "Pending personal demonstration",
+      "video_timestamp": "Not provided",
       "challenge_resolution": "Pending actual experience"
     }
   ],

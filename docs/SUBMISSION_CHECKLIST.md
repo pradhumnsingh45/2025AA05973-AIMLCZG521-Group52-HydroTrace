@@ -1,6 +1,6 @@
 # Finish these items before uploading to Taxila
 
-The code, AI-assisted Prayogshala execution, test logs and nine screenshots are prepared. See evidence/PRAYOGSHALA_RUN.md. Individual member contributions, identity, recording, links and final submission remain pending. The sequence below also explains how members can reproduce the run themselves.
+The code, AI-assisted Prayogshala execution, test logs and nine screenshots are prepared. See evidence/PRAYOGSHALA_RUN.md. Pradhumn Singh identity and the public GitHub link are included. Personal contribution/declaration and group status require student verification. Video is not provided, and Taxila submission will be performed by the student. The sequence below also explains how members can reproduce the run themselves.
 
 1. Confirm the Group 52 topic/scope through the prescribed Taxila process; record approval status accurately. Include the proposed Phase II extension; obtain faculty approval before starting Phase II implementation.
 2. Enter exactly four names and registration numbers, coordinator, actual source ownership and commit evidence in `submission_details.json` and `CONTRIBUTIONS.md`. Make genuine member contributions; do not relabel the AI scaffold as individual work.

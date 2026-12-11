@@ -67,7 +67,7 @@ page('HydroTrace',
      sub('Hydroponic crop-batch traceability coordinator'),
      p('BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521'),
      p('System design and core implementation | Python + CLI + SQLite | 10-mark group assessment'),
-     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Pradhumn Singh identification is included. The remaining group roster, authentic personal contribution evidence, demonstration and Microsoft Stream link remain pending.'),
+     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Pradhumn Singh identification is included. The remaining group roster and authentic personal contribution evidence require student verification. Video recording is not provided with this submission.'),
      table(['Name', 'Registration number'],
            [[m['name'], m['registration']] for m in members], [270, 215]),
      p('Email: ' + ', '.join(m.get('email', '') for m in members if m.get('email'))),
@@ -280,7 +280,7 @@ page('11. Institutional evidence and submission links', *evidence_blocks,
      p('Repository visibility: ' + details.get('repository_visibility', 'Not recorded') + '. ' + details.get('faculty_repository_access', 'Verify faculty access before submission.')),
      p('Microsoft Stream: ' + details['stream_url']),
      p('Scope/approval record: ' + details['faculty_scope_status']),
-     p('The assignment-1 tag identifies the uploaded Phase I snapshot. The initial AI-assisted scaffold is preserved as initial-ai-scaffold and the lab run as prayogshala-evidence. Personal contribution and recording evidence remain pending.'))
+     p('The assignment-1 tag identifies the uploaded Phase I snapshot. The initial AI-assisted scaffold is preserved as initial-ai-scaffold and the lab run as prayogshala-evidence. Personal contribution evidence requires student verification; video recording is not provided.'))
 for i, shot in enumerate(screens):
     path = (ROOT / shot['path']).resolve()
     path.relative_to(ROOT.resolve())
@@ -299,7 +299,7 @@ page('12. References, AI disclosure and final checks',
      sub('AI assistance'),
      p('OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, ran local validation, and operated the user-opened Prayogshala JupyterLab to run tests and capture screenshots. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.'),
      sub('Required before submission'),
-     p('Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; review the public GitHub repository and the assignment-1 snapshot; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
+     p('Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; review the public GitHub repository and the assignment-1 snapshot; the required video recording is not included in this submission; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
      p('Submit the report as Group_52_A1_PhaseI_Report.pdf with the required repository/video links and supporting evidence. docs/SUBMISSION_CHECKLIST.md contains the detailed completion sequence.'))
 
 
