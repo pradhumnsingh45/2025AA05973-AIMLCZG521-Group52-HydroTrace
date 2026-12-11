@@ -2,7 +2,7 @@
 
 Repository: https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace
 
-Visibility: private. Owner access is verified; faculty access must be granted and verified before submission. No faculty invitation was sent because no faculty GitHub identity was supplied.
+Visibility: public. Repository access has been verified without authentication. Faculty do not need a collaborator invitation to view or clone the project.
 
 ## Clone and reproduce
 
@@ -13,7 +13,7 @@ python3 run_tests.py
 python3 run.py
 ```
 
-Private cloning requires an authorized GitHub login. The source ZIP can be used without GitHub authentication. The supplied Group_52_HydroTrace.bundle can also be cloned offline with git clone followed by the bundle path and a new destination folder.
+Public read-only cloning does not require a GitHub login. The source ZIP can be used without GitHub authentication. The supplied Group_52_HydroTrace.bundle can also be cloned offline with git clone followed by the bundle path and a new destination folder.
 
 ## Preserved snapshots
 

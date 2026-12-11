@@ -126,7 +126,7 @@ The report renderer is optional tooling; the application remains dependency-free
 
 Repository: [2025AA05973-AIMLCZG521-Group52-HydroTrace](https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace).
 
-The repository is **private**. The owner can access it; faculty access must be granted and verified before submitting the link. The current prepared Phase I upload is tagged `assignment-1`; `initial-ai-scaffold` preserves the starting code and `prayogshala-evidence` preserves the lab-evidence update. Commit authorship remains explicitly AI-attributed. These commits do not establish student technical contributions.
+The repository is **public**. Its contents can be viewed without a GitHub login, including by faculty. The current prepared Phase I upload is tagged `assignment-1`; `initial-ai-scaffold` preserves the starting code and `prayogshala-evidence` preserves the lab-evidence update. Commit authorship remains explicitly AI-attributed. These commits do not establish student technical contributions.
 
 Use the same repository for Phase II. See `docs/GITHUB_HANDOFF.md` for cloning, updating and handling the preserved tags. The downloadable package also includes a Git bundle for offline recovery.
 

@@ -55,6 +55,6 @@
     }
   ],
   "roster_status": "Known contributor: Pradhumn Singh. The full four-member roster or a faculty-approved individual-submission exception remains to be confirmed.",
-  "repository_visibility": "Private",
-  "faculty_repository_access": "Faculty access must be granted and verified before submission."
+  "repository_visibility": "Public",
+  "faculty_repository_access": "Repository access verified without authentication; faculty can open the GitHub link without an invitation."
 }

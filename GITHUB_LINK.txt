@@ -1,5 +1,5 @@
 https://github.com/pradhumnsingh45/2025AA05973-AIMLCZG521-Group52-HydroTrace
 
-Visibility: private. Owner access verified. Faculty access must be granted and verified before submission.
+Visibility: public. Repository access verified without authentication; faculty can open the link without an invitation.
 Branch: main
 Phase I snapshot tag: assignment-1

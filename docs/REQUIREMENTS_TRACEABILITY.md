@@ -10,8 +10,8 @@
 | Graceful failure/recovery, truthful operation status | NE1-NE5; database failure/rollback tests; close confirmation | Live negative-case demonstration |
 | D5 Four real technical module owners | Proposed split in CONTRIBUTIONS.md and report section 10 | Actual names, contributions, commits, challenge/resolution and video timestamps |
 | Reproducible experiments | README; dependency files; run_tests.py; evaluate.py; recorded versions, workload and timing procedure | Run on required institutional environment |
-| Same project across phases and phase snapshot | Published private repository and assignment-1 snapshot; AI authorship disclosed | Verify faculty access and add authentic member contributions |
-| PDF / GitHub / Stream / matrix / evidence / instructions | PDF+HTML report, source, logs, README, templates and video guide | Faculty access to private repository, verified Stream link and signed declaration |
+| Same project across phases and phase snapshot | Published public repository and assignment-1 snapshot; AI authorship disclosed | Public read access verified; add authentic member contributions |
+| PDF / GitHub / Stream / matrix / evidence / instructions | PDF+HTML report, source, logs, README, templates and video guide | Verified Stream link, authentic member evidence and signed declaration |
 | AI disclosure and authorized data | AI_DISCLOSURE.md; data/SYNTHETIC_DATA.md | Team review and compliance with course rules |
 
 Prepared files and local results do not substitute for the team's actual contribution or institutional-execution requirements.
