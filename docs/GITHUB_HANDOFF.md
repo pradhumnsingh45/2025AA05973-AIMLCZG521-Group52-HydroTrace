@@ -1,6 +1,6 @@
 # Local snapshot and GitHub publication
 
-The supplied `Group_52_HydroTrace.bundle` contains two AI-attributed snapshots on branch `main`: the original scaffold tagged `assignment-1`, and the actual lab-evidence update tagged `prayogshala-evidence`. It is a local artifact, not proof of student contributions or a GitHub upload. The ZIP contains the readable source and evidence without hidden Git internals.
+The supplied `Group_52_HydroTrace.bundle` contains AI-attributed scaffold, lab-evidence and report-detail updates on branch `main`. The original scaffold is tagged `assignment-1`; the lab-evidence update is tagged `prayogshala-evidence`. It is a local artifact, not proof of student contributions or a GitHub upload. The ZIP contains the readable source and evidence without hidden Git internals.
 
 To recover the history, run this from the directory containing the bundle, choosing a new destination:
 

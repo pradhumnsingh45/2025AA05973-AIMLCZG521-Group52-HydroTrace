@@ -27,8 +27,8 @@ unit = json.loads((ROOT / 'evidence/unit_results.json').read_text())
 evaluation = json.loads((ROOT / 'evidence/scenario_results.json').read_text())
 first = {r['scenario']: r for r in evaluation['results'] if r['repeat'] == 1}
 members = details['members']
-if len(members) != 4:
-    raise ValueError('Exactly four members are required.')
+if not 1 <= len(members) <= 4:
+    raise ValueError('Provide one to four known member records; incomplete rosters must be disclosed.')
 
 NAVY = colors.HexColor('#153347')
 TEAL = colors.HexColor('#087e83')
@@ -67,10 +67,11 @@ page('HydroTrace',
      sub('Hydroponic crop-batch traceability coordinator'),
      p('BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521'),
      p('System design and core implementation | Python + CLI + SQLite | 10-mark group assessment'),
-     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Team identification, authentic member contributions, individual demonstrations and submission links remain pending.'),
-     table(['Member', 'Name', 'Registration number'],
-           [[str(i+1), m['name'], m['registration']] for i, m in enumerate(members)], [45, 275, 165]),
-     p('Coordinator: ' + details['coordinator']),
+     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Pradhumn Singh identification is included. The remaining group roster, authentic personal contribution evidence, demonstration and submission links remain pending.'),
+     table(['Name', 'Registration number'],
+           [[m['name'], m['registration']] for m in members], [270, 215]),
+     p('Email: ' + ', '.join(m.get('email', '') for m in members if m.get('email'))),
+     p(details.get('roster_status', 'Roster supplied by the team.')),
      sub('Abstract'),
      p('HydroTrace is a bounded conversational application for recording crop batches, linking condition observations to the correct batch, recording harvest lots and retrieving harvest-to-batch lineage. A deterministic intent parser and multi-turn dialogue manager collect required fields and retain the current batch per session. SQLite persists batches, observations, harvests, session context and audit records. Actual database results determine all responses. Synthetic scenarios demonstrate clarification, context reuse, transactional integrity and graceful error recovery.'),
      p(f"Execution verification: {unit['tests_run']} automated tests; {evaluation['scenario_count']} scenario types repeated {evaluation['repeats']} times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used."),
@@ -240,25 +241,24 @@ page('9. Limitations, governance and Phase II',
      ], [115, 370]),
      p('Maintain the same repository and preserve the submitted Phase I snapshot. Submit the intended extension through the prescribed process and obtain faculty approval before implementing Phase II.'))
 
-contribution_rows = [[str(i+1), m['module'], m['actual_contribution'], m['commits'], m['video_timestamp']]
-                     for i, m in enumerate(members)]
-page('10. Individual work and demonstration plan',
-     note('The initial application, tests, docs and report were AI-assisted/generated. The matrix below is not completed student ownership evidence. Each member must make, understand, test and demonstrate genuine technical work; actual commits and timestamps must be added.'),
-     table(['Member', 'Module allocation', 'Actual contribution', 'Commit IDs', 'Video time'], contribution_rows,
-           [55, 140, 150, 70, 70]),
-     sub('Planned 16-minute Microsoft Stream recording'),
-     table(['Time budget', 'Presenter and execution evidence'], [
-       ['00:00-01:00', 'Coordinator: identify all four members, problem and synthetic scope.'],
-       ['01:00-04:00', 'Member 1: startup, input/parser code, supported input and parsing failure.'],
-       ['04:00-07:00', 'Member 2: dialogue state, clarification, context reuse and cancellation.'],
-       ['07:00-10:00', 'Member 3: schema, observations, harvest lineage and rejected duplicate.'],
-       ['10:00-13:00', 'Member 4: real tests/evaluation code, fresh execution and recovery.'],
-       ['13:00-16:00', 'All/coordinator: limitations, genuine contributions, reproducibility and Phase II proposal.']
-     ], [95, 390]),
-     p('Every member must identify their own actual files/functions, explain design decisions, execute their work and describe a real challenge and its resolution. The planned times above are not actual recording timestamps. The final video must be 12-20 minutes and the Stream link must open for faculty.'),
-     sub('Member challenge/resolution fields'),
-     p(' | '.join(f"Member {i+1}: {m['challenge_resolution']}" for i, m in enumerate(members))),
-     p('Complete and sign the four-person contribution declaration in CONTRIBUTIONS.md after verification. Keep the report, source commits and recording consistent.'))
+contribution_rows = [[m['name'], m['module'], m['actual_contribution'], m['commits'], m['video_timestamp']]
+                     for m in members]
+page('10. Personal contribution and demonstration',
+     note('The initial application, tests, docs and report were AI-assisted/generated. Only the supplied student identity is listed below. Personal ownership must be supported by actual work, commits and demonstration evidence.'),
+     table(['Name', 'Technical scope', 'Actual contribution', 'Commit IDs', 'Video time'], contribution_rows,
+           [85, 125, 135, 70, 70]),
+     sub('Pradhumn Singh - walkthrough preparation'),
+     table(['Item', 'What to prepare and demonstrate'], [
+       ['Identity and scope', 'Introduce Pradhumn Singh, registration 2025aa05973, the Group 52 topic and the personal technical scope actually completed.'],
+       ['Code explanation', 'Identify the actual files/functions reviewed and changed; explain the design and a real challenge/resolution.'],
+       ['Live execution', 'Run the owned module and relevant conversation scenario in Prayogshala; show actual outcomes.'],
+       ['Tests and evidence', 'Explain relevant assertions and saved results; connect personal work to real commits and video timestamps.'],
+       ['Links and disclosure', 'Verify repository and Stream playback links; retain accurate AI-assistance disclosure.']
+     ], [110, 375]),
+     p('The assignment specifies a four-member group and a 12-20 minute group recording. Other identities are omitted because they were not supplied. This personal-details version does not establish approval for an individual submission. Resolve the group roster or obtain an explicit faculty-approved exception before final submission.'),
+     sub('Personal challenge and resolution'),
+     p(' | '.join(m['name'] + ': ' + m['challenge_resolution'] for m in members)),
+     p('Complete the personal declaration in CONTRIBUTIONS.md after verification. Keep the report, source commits and recording consistent.'))
 
 screens = details.get('screenshots', [])
 evidence_blocks = [p(details['institutional_execution_notes']),
