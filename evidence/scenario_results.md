@@ -1,6 +1,6 @@
 # Actual scenario evaluation
 
-Synthetic data. Execution environment: Local development computer; NOT BITS Prayogshala
+Synthetic data. Execution environment: BITS Prayogshala JupyterLab; AI-assisted execution
 
 | ID | Scenario | Expected statuses | Actual statuses | State assertion | Result |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Synthetic data. Execution environment: Local development computer; NOT BITS Pray
 Five repetitions; full setup, turns, assertions, environment and timings: scenario_results.json.
 
 Overall: {'passed': 55, 'total': 55}; context: {'passed': 10, 'total': 10}; negative/recovery: {'passed': 25, 'total': 25}.
-Measured turns: 100. Latency ms: {'p50': 0.244792, 'p95': 0.344666, 'max': 0.725708}.
+Measured turns: 100. Latency ms: {'p50': 0.535852, 'p95': 0.871608, 'max': 3.00175}.
 
 Sequential batch size 1; fresh on-disk SQLite DB per scenario per repetition. Timing uses perf_counter_ns around Bot.handle, including SQLite commits and response serialization; excludes DB/schema initialization, setup turns, terminal printing and network. No LLM, API, GPU, quantization or model inference.
 

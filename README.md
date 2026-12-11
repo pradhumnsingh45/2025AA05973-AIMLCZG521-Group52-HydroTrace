@@ -4,9 +4,13 @@
 
 An executable, offline conversational CLI that registers crop batches, records condition observations, saves harvest lots, and retrieves harvest-to-batch lineage. It uses Python, deterministic intent recognition, multi-turn slot filling, session memory, transactional SQLite storage, and explicit result statuses. All supplied farm records are **synthetic**.
 
+## Recorded lab run
+
+The project was run through the user-opened BITS Prayogshala JupyterLab terminal with AI assistance. Python 3.12.3 / SQLite 3.45.1: 36 tests and 55/55 scenario runs passed. Nine original screenshots and execution notes are in `evidence/prayogshala/` and `evidence/PRAYOGSHALA_RUN.md`. Individual member contribution and recording evidence remain pending. The supplied `data/prayogshala_live.db` contains the completed synthetic live demonstration; use a new database filename for a fresh run.
+
 ## Start here
 
-1. Open a terminal in this folder. Use Python 3.10 or later with the standard `sqlite3` module. The supplied evidence records the exact runtime used locally; other Python versions require a fresh test run.
+1. Open a terminal in this folder. Use Python 3.10 or later with the standard `sqlite3` module. The supplied evidence records the exact runtime used for the recorded run; other Python versions require a fresh test run.
 2. Start the chatbot:
 
    ```bash
@@ -87,7 +91,7 @@ SQLite transactions include domain writes, audit insertion and session updates. 
 
 ## Evaluation and current limits
 
-See `evidence/` for actual generated results and the report for measurement definitions. Local tests cover 36 cases; scenario evaluation covers six normal/context workflows and five negative/recovery workflows, repeated five times. These are authored tests, not a held-out natural-language benchmark. No general NLP accuracy claim is made.
+See `evidence/` for actual generated results and the report for measurement definitions. Automated tests cover 36 cases; scenario evaluation covers six normal/context workflows and five negative/recovery workflows, repeated five times. These are authored tests, not a held-out natural-language benchmark. No general NLP accuracy claim is made.
 
 The implementation has no LLM, retrieval pipeline, sensor integration, login/authorization, notifications, crop-specific scientific recommendations, automatic approval roles, immutable external audit store, migration system or multi-user production deployment. The synthetic demo alert bands (pH 5.5-6.5, EC 1.0-2.5, temperature 18-26 C) exist solely to exercise flag logic and are **not validated growing advice**. Physical plausibility bounds are broad input checks. There is no yield forecast or mass-balance accounting. Events can be backdated; trace filters event dates and is not an as-known-at-the-time historical snapshot. The database itself is not tamper-proof. The most recent batch and incomplete action are retained per session; full dialogue history is not persisted by the interactive CLI.
 
@@ -120,7 +124,7 @@ The report renderer is optional tooling; the application remains dependency-free
 
 ## GitHub handoff
 
-A local Git snapshot is supplied separately as a bundle, with an explicitly AI-attributed initial commit and `assignment-1` snapshot tag. It contains no member contribution history and is not a published GitHub repository. See `docs/GITHUB_HANDOFF.md` for cloning, team changes, publication and final tagging. Fill in the report and link files after publishing the real repository.
+A local Git snapshot is supplied separately as a bundle, with explicitly AI-attributed scaffold and lab-evidence commits, an initial `assignment-1` scaffold tag and a `prayogshala-evidence` tag. It contains no member contribution history and is not a published GitHub repository. See `docs/GITHUB_HANDOFF.md` for cloning, team changes, publication and final tagging. Fill in the report and link files after publishing the real repository.
 
 ## References
 

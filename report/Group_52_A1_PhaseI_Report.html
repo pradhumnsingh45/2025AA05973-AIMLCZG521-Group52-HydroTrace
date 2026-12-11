@@ -4,7 +4,7 @@
 <h2>Hydroponic crop-batch traceability coordinator</h2>
 <p>BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521</p>
 <p>System design and core implementation | Python + CLI + SQLite | 10-mark group assessment</p>
-<aside>PREPARED TECHNICAL REPORT - team identification, authentic member contributions, institutional screenshots and submission links remain pending. This document does not assert completed student ownership or BITS Prayogshala execution.</aside>
+<aside>PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Team identification, authentic member contributions, individual demonstrations and submission links remain pending.</aside>
 <table><thead><tr><th>Member</th><th>Name</th><th>Registration number</th></tr></thead><tbody>
 <tr><td>1</td><td>Pending member 1 name</td><td>Pending</td></tr>
 <tr><td>2</td><td>Pending member 2 name</td><td>Pending</td></tr>
@@ -14,7 +14,7 @@
 <p>Coordinator: Pending team entry</p>
 <h2>Abstract</h2>
 <p>HydroTrace is a bounded conversational application for recording crop batches, linking condition observations to the correct batch, recording harvest lots and retrieving harvest-to-batch lineage. A deterministic intent parser and multi-turn dialogue manager collect required fields and retain the current batch per session. SQLite persists batches, observations, harvests, session context and audit records. Actual database results determine all responses. Synthetic scenarios demonstrate clarification, context reuse, transactional integrity and graceful error recovery.</p>
-<p>Local verification: 36 automated tests; 11 scenario types repeated 5 times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used.</p>
+<p>Execution verification: 36 automated tests; 11 scenario types repeated 5 times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used.</p>
 <p>Scope/approval status: Pending team verification through the prescribed Taxila process</p>
 </section>
 <section class="page"><h1>1. Problem, users and use cases</h1>
@@ -98,11 +98,11 @@ python3 evaluate.py
 python3 run.py --db :memory: --script docs/demo_inputs.txt</pre>
 <p>Use a fresh database name for a repeated creation demo. On Windows, py can replace python3 if that is the installed launcher. Python 3.10+ is the intended baseline; only the exact runtime below was verified in this preparation run.</p>
 <table><thead><tr><th>Reproduction item</th><th>Recorded value</th></tr></thead><tbody>
-<tr><td>Unit-test environment</td><td>Local development computer; NOT BITS Prayogshala</td></tr>
-<tr><td>Scenario environment</td><td>Local development computer; NOT BITS Prayogshala</td></tr>
-<tr><td>Python / SQLite</td><td>3.14.7 / 3.53.4</td></tr>
-<tr><td>Platform / processor</td><td>macOS-27.2.1-arm64-arm-64bit-Mach-O / arm</td></tr>
-<tr><td>Evaluation recorded UTC</td><td>2026-12-11T09:49:56.416833+00:00</td></tr>
+<tr><td>Unit-test environment</td><td>BITS Prayogshala JupyterLab; AI-assisted execution</td></tr>
+<tr><td>Scenario environment</td><td>BITS Prayogshala JupyterLab; AI-assisted execution</td></tr>
+<tr><td>Python / SQLite</td><td>3.12.3 / 3.45.1</td></tr>
+<tr><td>Platform / processor</td><td>Linux-6.8.0-149-generic-x86_64-with-glibc2.39 / x86_64</td></tr>
+<tr><td>Evaluation recorded UTC</td><td>2026-12-11T17:07:35.296949+00:00</td></tr>
 <tr><td>Test workload</td><td>11 scenarios x 5 repeats; 100 timed turns; sequential batch size 1</td></tr>
 <tr><td>Model / quantization / inference</td><td>Not applicable; deterministic parser and domain rules; CPU-only standard Python</td></tr>
 <tr><td>Report renderer</td><td>ReportLab 5.1.3; pinned in requirements-report.txt</td></tr>
@@ -128,11 +128,11 @@ python3 run.py --db :memory: --script docs/demo_inputs.txt</pre>
 </tbody></table>
 <h2>Metrics and interpretation</h2>
 <p>Scenario completion: 55/55 repeated scenario runs passed expected-status and stored-state assertions. Context use: 10/10 across UC2 and UC6. Negative/recovery: 25/25 across NE1-NE5. Targets for this fixed acceptance suite were 100% on each measure, because each covers a required deterministic behavior.</p>
-<p>Per-turn latency: p50 0.245 ms; p95 0.345 ms; maximum 0.726 ms across 100 timed turns. The local responsiveness objective was p95 below 1000 ms for these small synthetic records. These values exclude initialization and terminal printing and do not predict production performance.</p>
+<p>Per-turn latency: p50 0.536 ms; p95 0.872 ms; maximum 3.002 ms across 100 timed turns. The local responsiveness objective was p95 below 1000 ms for these small synthetic records. These values exclude initialization and terminal printing and do not predict production performance.</p>
 <p>Expected statuses, actual responses, SQL state oracles and all five repetitions are recorded in evidence/scenario_results.json. These are small authored acceptance tests, not independent estimates of unrestricted language accuracy or real-farm safety. No unmeasured accuracy claim is made.</p>
 </section>
 <section class="page"><h1>7. Working conversation evidence</h1>
-<p>The following are actual first-repetition turns from the local scenario run using synthetic data. Each scenario has its own fresh database. Setup turns are included in the complete evidence file. Long JSON responses are explicitly excerpted here; full transcripts are in evidence/conversation_transcripts.txt.</p>
+<p>The following are actual first-repetition turns from the recorded Prayogshala scenario run using synthetic data. Each scenario has its own fresh database. Setup turns are included in the complete evidence file. Long JSON responses are explicitly excerpted here; full transcripts are in evidence/conversation_transcripts.txt.</p>
 <h2>UC1 - Clarification completes registration</h2>
 <pre>User: Create batch HB-001
 Bot [clarification]: Which crop is this batch growing? Example: lettuce.
@@ -222,22 +222,41 @@ Bot [unsupported]: I could not identify a supported action. Try create batch, re
 <p>Complete and sign the four-person contribution declaration in CONTRIBUTIONS.md after verification. Keep the report, source commits and recording consistent.</p>
 </section>
 <section class="page"><h1>11. Institutional evidence and submission links</h1>
-<p>Pending genuine BITS Prayogshala execution and screenshots. Supplied evaluation evidence was produced on the local development computer.</p>
-<p>Supplied local logs and transcripts are genuine executions, but they do not replace the mandatory BITS Prayogshala screenshots or individual demonstrations.</p>
-<table><thead><tr><th>Required institutional capture</th><th>Current evidence status</th></tr></thead><tbody>
-<tr><td>P1 Environment / version</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-<tr><td>P2 Code structure / startup</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-<tr><td>P3 Multi-turn batch / observation</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-<tr><td>P4 Harvest / lineage query</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-<tr><td>P5 Invalid input / recovery</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-<tr><td>P6 Automated tests / evaluation</td><td>Pending actual BITS Prayogshala screenshot</td></tr>
-</tbody></table>
-<aside>No institutional screenshots, student execution or completed video have been fabricated. Add actual images with captions to submission_details.json and rebuild this report.</aside>
+<p>The user opened the BITS Prayogshala JupyterLab environment. Codex uploaded the prepared project and executed it through the browser terminal. Python 3.12.3 / SQLite 3.45.1 were recorded on Linux. All 36 tests passed and all 55 repeated scenario runs passed. Nine unedited browser screenshots document startup, registration, context, flags, lineage, recovery, closure and test/evaluation results. Execution was AI-assisted; individual member demonstrations and ownership evidence remain pending. See evidence/PRAYOGSHALA_RUN.md.</p>
+<p>The supplied lab logs and screenshots document actual AI-assisted execution. Each member must still explain and demonstrate their own genuine technical work in the recording.</p>
+<p>The following images are supplied through submission_details.json. The team must verify the provenance, caption, operator and date of each image before submission.</p>
 <h2>Submission links and approval status</h2>
 <p>GitHub repository: Pending publication</p>
 <p>Microsoft Stream: Pending team recording and verified faculty access</p>
 <p>Scope/approval record: Pending team verification through the prescribed Taxila process</p>
 <p>The local assignment-1 scaffold tag is not proof of a published GitHub repository or final student submission. Preserve an authentic final Phase I snapshot after team changes and evidence have been reviewed.</p>
+</section>
+<section class="page"><h1>11.1 Institutional evidence</h1>
+<img src="../evidence/prayogshala/01_environment_startup.jpg"/><p>P1. Python 3.12.3 and HydroTrace startup in the user-opened Prayogshala JupyterLab terminal. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.2 Institutional evidence</h1>
+<img src="../evidence/prayogshala/02_registration.jpg"/><p>P2. Multi-turn crop-batch registration: missing crop, planting date and zone collected before HB-001 is saved. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.3 Institutional evidence</h1>
+<img src="../evidence/prayogshala/03_context_memory.jpg"/><p>P3. Observation request omits batch ID; the application correctly saves it for remembered batch HB-001. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.4 Institutional evidence</h1>
+<img src="../evidence/prayogshala/04_observation_flag.jpg"/><p>P4. Synthetic pH 8.0 is recorded and flagged outside the illustrative demonstration band. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.5 Institutional evidence</h1>
+<img src="../evidence/prayogshala/05_harvest_trace.jpg"/><p>P5. Harvest H-001 is linked to HB-001, lettuce, zone Z1 and observations dated before harvest. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.6 Institutional evidence</h1>
+<img src="../evidence/prayogshala/06_error_recovery.jpg"/><p>P6. Invalid ph=bad is rejected; corrected ph=6.2 is successfully recorded without a crash. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.7 Institutional evidence</h1>
+<img src="../evidence/prayogshala/07_closure_validation.jpg"/><p>P7. Closure waits for yes; a subsequent harvest is rejected because the batch is closed. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.8 Institutional evidence</h1>
+<img src="../evidence/prayogshala/08_unit_tests.jpg"/><p>P8. Saved test output from the lab run: 36 tests completed with OK. Operator: Codex through user-authorized browser; 11 December 2026.</p>
+</section>
+<section class="page"><h1>11.9 Institutional evidence</h1>
+<img src="../evidence/prayogshala/09_scenario_evaluation.jpg"/><p>P9. Lab evaluation output: 55/55 scenario runs, 10/10 context runs and 25/25 negative/recovery runs passed. Operator: Codex through user-authorized browser; 11 December 2026.</p>
 </section>
 <section class="page"><h1>12. References, AI disclosure and final checks</h1>
 <h2>Sources</h2>
@@ -248,9 +267,9 @@ Bot [unsupported]: I could not identify a supported action. Try create batch, re
 <p>[5] SQLite, Foreign Key Support. https://www.sqlite.org/foreignkeys.html</p>
 <p>Official technical sources were consulted on 11 December 2026. They support storage, parameterized queries, testing and lexical parsing. No external farm dataset, crop protocol or agronomic threshold source was used.</p>
 <h2>AI assistance</h2>
-<p>OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, and ran local validation. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.</p>
+<p>OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, ran local validation, and operated the user-opened Prayogshala JupyterLab to run tests and capture screenshots. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.</p>
 <h2>Required before submission</h2>
-<p>Complete four-member identity and authentic contribution evidence; run and capture the application in BITS Prayogshala; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.</p>
+<p>Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.</p>
 <p>Submit the report as Group_52_A1_PhaseI_Report.pdf with the required repository/video links and supporting evidence. docs/SUBMISSION_CHECKLIST.md contains the detailed completion sequence.</p>
 </section>
 </body></html>

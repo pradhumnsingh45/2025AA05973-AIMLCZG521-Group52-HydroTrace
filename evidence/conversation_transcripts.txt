@@ -1,6 +1,6 @@
 # Actual conversation transcripts
 
-Execution environment: Local development computer; NOT BITS Prayogshala
+Execution environment: BITS Prayogshala JupyterLab; AI-assisted execution
 First repetition of five; all data synthetic. Each scenario starts with a fresh database.
 
 ## UC1: Register batch through clarification

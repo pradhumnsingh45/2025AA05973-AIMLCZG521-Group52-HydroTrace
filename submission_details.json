@@ -3,12 +3,81 @@
   "faculty_scope_status": "Pending team verification through the prescribed Taxila process",
   "github_url": "Pending publication",
   "stream_url": "Pending team recording and verified faculty access",
-  "institutional_execution_notes": "Pending genuine BITS Prayogshala execution and screenshots. Supplied evaluation evidence was produced on the local development computer.",
+  "institutional_execution_notes": "The user opened the BITS Prayogshala JupyterLab environment. Codex uploaded the prepared project and executed it through the browser terminal. Python 3.12.3 / SQLite 3.45.1 were recorded on Linux. All 36 tests passed and all 55 repeated scenario runs passed. Nine unedited browser screenshots document startup, registration, context, flags, lineage, recovery, closure and test/evaluation results. Execution was AI-assisted; individual member demonstrations and ownership evidence remain pending. See evidence/PRAYOGSHALA_RUN.md.",
   "members": [
-    {"name": "Pending member 1 name", "registration": "Pending", "module": "Input parsing and CLI (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
-    {"name": "Pending member 2 name", "registration": "Pending", "module": "Dialogue state and memory (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
-    {"name": "Pending member 3 name", "registration": "Pending", "module": "SQLite and traceability (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"},
-    {"name": "Pending member 4 name", "registration": "Pending", "module": "Testing and evaluation automation (proposed)", "actual_contribution": "Pending genuine member contribution", "commits": "Pending", "video_timestamp": "Pending", "challenge_resolution": "Pending actual experience"}
+    {
+      "name": "Pending member 1 name",
+      "registration": "Pending",
+      "module": "Input parsing and CLI (proposed)",
+      "actual_contribution": "Pending genuine member contribution",
+      "commits": "Pending",
+      "video_timestamp": "Pending",
+      "challenge_resolution": "Pending actual experience"
+    },
+    {
+      "name": "Pending member 2 name",
+      "registration": "Pending",
+      "module": "Dialogue state and memory (proposed)",
+      "actual_contribution": "Pending genuine member contribution",
+      "commits": "Pending",
+      "video_timestamp": "Pending",
+      "challenge_resolution": "Pending actual experience"
+    },
+    {
+      "name": "Pending member 3 name",
+      "registration": "Pending",
+      "module": "SQLite and traceability (proposed)",
+      "actual_contribution": "Pending genuine member contribution",
+      "commits": "Pending",
+      "video_timestamp": "Pending",
+      "challenge_resolution": "Pending actual experience"
+    },
+    {
+      "name": "Pending member 4 name",
+      "registration": "Pending",
+      "module": "Testing and evaluation automation (proposed)",
+      "actual_contribution": "Pending genuine member contribution",
+      "commits": "Pending",
+      "video_timestamp": "Pending",
+      "challenge_resolution": "Pending actual experience"
+    }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "evidence/prayogshala/01_environment_startup.jpg",
+      "caption": "P1. Python 3.12.3 and HydroTrace startup in the user-opened Prayogshala JupyterLab terminal. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/02_registration.jpg",
+      "caption": "P2. Multi-turn crop-batch registration: missing crop, planting date and zone collected before HB-001 is saved. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/03_context_memory.jpg",
+      "caption": "P3. Observation request omits batch ID; the application correctly saves it for remembered batch HB-001. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/04_observation_flag.jpg",
+      "caption": "P4. Synthetic pH 8.0 is recorded and flagged outside the illustrative demonstration band. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/05_harvest_trace.jpg",
+      "caption": "P5. Harvest H-001 is linked to HB-001, lettuce, zone Z1 and observations dated before harvest. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/06_error_recovery.jpg",
+      "caption": "P6. Invalid ph=bad is rejected; corrected ph=6.2 is successfully recorded without a crash. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/07_closure_validation.jpg",
+      "caption": "P7. Closure waits for yes; a subsequent harvest is rejected because the batch is closed. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/08_unit_tests.jpg",
+      "caption": "P8. Saved test output from the lab run: 36 tests completed with OK. Operator: Codex through user-authorized browser; 11 December 2026."
+    },
+    {
+      "path": "evidence/prayogshala/09_scenario_evaluation.jpg",
+      "caption": "P9. Lab evaluation output: 55/55 scenario runs, 10/10 context runs and 25/25 negative/recovery runs passed. Operator: Codex through user-authorized browser; 11 December 2026."
+    }
+  ]
 }

@@ -36,6 +36,6 @@ test_35_unknown_or_conflicting_keys (test_hydrotrace.HydroTraceTests.test_35_unk
 test_36_multibatch_lineage_no_cross_contamination (test_hydrotrace.HydroTraceTests.test_36_multibatch_lineage_no_cross_contamination) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.089s
+Ran 36 tests in 0.188s
 
 OK

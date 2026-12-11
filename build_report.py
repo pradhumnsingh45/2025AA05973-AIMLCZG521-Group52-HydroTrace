@@ -67,13 +67,13 @@ page('HydroTrace',
      sub('Hydroponic crop-batch traceability coordinator'),
      p('BITS Pilani WILP | Conversational AI | S1-26_AIMLCZG521'),
      p('System design and core implementation | Python + CLI + SQLite | 10-mark group assessment'),
-     note('PREPARED TECHNICAL REPORT - team identification, authentic member contributions, institutional screenshots and submission links remain pending. This document does not assert completed student ownership or BITS Prayogshala execution.'),
+     note('PREPARED TECHNICAL REPORT - AI-assisted Prayogshala execution logs and nine screenshots are included. Team identification, authentic member contributions, individual demonstrations and submission links remain pending.'),
      table(['Member', 'Name', 'Registration number'],
            [[str(i+1), m['name'], m['registration']] for i, m in enumerate(members)], [45, 275, 165]),
      p('Coordinator: ' + details['coordinator']),
      sub('Abstract'),
      p('HydroTrace is a bounded conversational application for recording crop batches, linking condition observations to the correct batch, recording harvest lots and retrieving harvest-to-batch lineage. A deterministic intent parser and multi-turn dialogue manager collect required fields and retain the current batch per session. SQLite persists batches, observations, harvests, session context and audit records. Actual database results determine all responses. Synthetic scenarios demonstrate clarification, context reuse, transactional integrity and graceful error recovery.'),
-     p(f"Local verification: {unit['tests_run']} automated tests; {evaluation['scenario_count']} scenario types repeated {evaluation['repeats']} times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used."),
+     p(f"Execution verification: {unit['tests_run']} automated tests; {evaluation['scenario_count']} scenario types repeated {evaluation['repeats']} times. All supplied farm inputs and demonstration bands are synthetic. No runtime LLM or external farm system is used."),
      p('Scope/approval status: ' + details['faculty_scope_status']))
 
 page('1. Problem, users and use cases',
@@ -205,7 +205,7 @@ def excerpt(scenario, turn_indexes=None):
     return '\n'.join(lines)
 
 page('7. Working conversation evidence',
-     p('The following are actual first-repetition turns from the local scenario run using synthetic data. Each scenario has its own fresh database. Setup turns are included in the complete evidence file. Long JSON responses are explicitly excerpted here; full transcripts are in evidence/conversation_transcripts.txt.'),
+     p('The following are actual first-repetition turns from the recorded Prayogshala scenario run using synthetic data. Each scenario has its own fresh database. Setup turns are included in the complete evidence file. Long JSON responses are explicitly excerpted here; full transcripts are in evidence/conversation_transcripts.txt.'),
      sub('UC1 - Clarification completes registration'), code(excerpt('UC1')),
      sub('UC2 - An earlier batch is used without repeating its ID'),
      p('Setup: HB-001 was created in the same session. The following observation request omits the batch ID, and the stored-state assertion verifies batch_id=HB-001.'),
@@ -262,7 +262,7 @@ page('10. Individual work and demonstration plan',
 
 screens = details.get('screenshots', [])
 evidence_blocks = [p(details['institutional_execution_notes']),
-                   p('Supplied local logs and transcripts are genuine executions, but they do not replace the mandatory BITS Prayogshala screenshots or individual demonstrations.')]
+                   p('The supplied lab logs and screenshots document actual AI-assisted execution. Each member must still explain and demonstrate their own genuine technical work in the recording.')]
 if not screens:
     evidence_blocks += [table(['Required institutional capture', 'Current evidence status'], [
         ['P1 Environment / version', 'Pending actual BITS Prayogshala screenshot'],
@@ -296,9 +296,9 @@ page('12. References, AI disclosure and final checks',
      p('[5] SQLite, Foreign Key Support. https://www.sqlite.org/foreignkeys.html'),
      p('Official technical sources were consulted on 11 December 2026. They support storage, parameterized queries, testing and lexical parsing. No external farm dataset, crop protocol or agronomic threshold source was used.'),
      sub('AI assistance'),
-     p('OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, and ran local validation. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.'),
+     p('OpenAI Codex interpreted the brief and generated the initial architecture, application/test/evaluation code, synthetic inputs, documentation and report, ran local validation, and operated the user-opened Prayogshala JupyterLab to run tests and capture screenshots. The request was to prepare a Group 52 Phase I assignment package. No LLM is used at runtime. The extent of assistance is substantial and is recorded in AI_DISCLOSURE.md. All credited students must independently review, understand, test, contribute to and be able to defend the submitted implementation under the applicable course rules.'),
      sub('Required before submission'),
-     p('Complete four-member identity and authentic contribution evidence; run and capture the application in BITS Prayogshala; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
+     p('Complete four-member identity and authentic contribution evidence; review the included Prayogshala results and screenshots; publish and verify the GitHub repository and phase tag; record and verify the 12-20 minute four-person Stream demonstration; add actual timestamps and screenshots; complete the declaration; review AI disclosure; regenerate and inspect this PDF; verify the Taxila deadline and upload process.'),
      p('Submit the report as Group_52_A1_PhaseI_Report.pdf with the required repository/video links and supporting evidence. docs/SUBMISSION_CHECKLIST.md contains the detailed completion sequence.'))
 
 

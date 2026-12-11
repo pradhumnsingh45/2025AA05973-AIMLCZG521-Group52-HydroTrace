@@ -1,0 +1,13 @@
+{
+  "evidence/prayogshala/03_context_memory.jpg": "b24214837bb44a52fda1522be72cbaa9a68916d6bac22fce67e314b5bd8e8315",
+  "evidence/prayogshala/07_closure_validation.jpg": "39d9ac78832edc438618782b4e824d91519b063375e1ef6b108922fa7bfcfc9a",
+  "evidence/prayogshala/05_harvest_trace.jpg": "549092a88dfe4fd73a97d0973785b607c2f7a98a5bab828d7b5caf8e2ceea630",
+  "evidence/prayogshala/04_observation_flag.jpg": "cc49953c45a408a665081a017d8dd1383fc8c8af3d9283e667de955796350153",
+  "evidence/prayogshala/09_scenario_evaluation.jpg": "9651ae41397c77620fde448a76b0dea5c9d75b4442348491ef1e4860a02b88d3",
+  "evidence/prayogshala/01_environment_startup.jpg": "67a79fcfa4e36a255acb8a6d83ddde32d94faa7e125f260468ed1a0233c16278",
+  "evidence/prayogshala/08_unit_tests.jpg": "5a729bc6c55d1ef73bd3f74d2321bac11765bf2d35b05bd648a7525eb3c50781",
+  "evidence/prayogshala/06_error_recovery.jpg": "d63691703b33fd1f059463c4a62ae29b99c8bb8a62ada73eb17f957e22555966",
+  "evidence/prayogshala/02_registration.jpg": "6364d9c04d4c602551387a7c6f1d7ad34612135cc082bb325b29bcfeee691182",
+  "evidence/unit_results.json": "c015b25083448d1ab6c25bd270def8d2efa3474eea0cbfcbe161660a96d37c74",
+  "evidence/scenario_results.json": "0d01ed959c2bb70908845b2a19d7cb027539c8bd6ad8fab4823daa52961446dd"
+}

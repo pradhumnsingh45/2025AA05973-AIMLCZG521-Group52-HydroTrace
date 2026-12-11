@@ -1,10 +1,10 @@
 {
-  "recorded_utc": "2026-12-11T09:49:56.416833+00:00",
-  "environment": "Local development computer; NOT BITS Prayogshala",
-  "python": "3.14.7",
-  "sqlite": "3.53.4",
-  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-  "processor": "arm",
+  "recorded_utc": "2026-12-11T17:07:35.296949+00:00",
+  "environment": "BITS Prayogshala JupyterLab; AI-assisted execution",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
   "repeats": 5,
   "scenario_count": 11,
   "measured_turns": 100,
@@ -22,9 +22,9 @@
     "total": 25
   },
   "latency_ms": {
-    "p50": 0.244792,
-    "p95": 0.344666,
-    "max": 0.725708
+    "p50": 0.535852,
+    "p95": 0.871608,
+    "max": 3.00175
   },
   "results": [
     {
@@ -56,7 +56,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.725708
+          "latency_ms": 3.00175
         },
         {
           "user": "lettuce",
@@ -64,7 +64,7 @@
             "status": "clarification",
             "message": "What was the planting date? Use YYYY-MM-DD."
           },
-          "latency_ms": 0.448625
+          "latency_ms": 1.650495
         },
         {
           "user": "2026-11-01",
@@ -72,7 +72,7 @@
             "status": "clarification",
             "message": "Which growing zone? Example: Z1."
           },
-          "latency_ms": 0.234125
+          "latency_ms": 0.625756
         },
         {
           "user": "Z1",
@@ -80,7 +80,7 @@
             "status": "success",
             "message": "Created synthetic batch HB-001 in the local database."
           },
-          "latency_ms": 0.256667
+          "latency_ms": 0.866365
         }
       ]
     },
@@ -119,7 +119,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.538125
+          "latency_ms": 1.488824
         },
         {
           "user": "Show it",
@@ -146,7 +146,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.103334
+          "latency_ms": 0.409577
         }
       ]
     },
@@ -192,7 +192,7 @@
             "status": "success",
             "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
           },
-          "latency_ms": 0.298792
+          "latency_ms": 0.871064
         },
         {
           "user": "Trace harvest H-001",
@@ -226,7 +226,7 @@
             },
             "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
           },
-          "latency_ms": 0.235458
+          "latency_ms": 1.097566
         }
       ]
     },
@@ -265,7 +265,7 @@
               "ph outside DEMO band 5.5-6.5"
             ]
           },
-          "latency_ms": 0.334333
+          "latency_ms": 0.871608
         }
       ]
     },
@@ -325,7 +325,7 @@
               }
             ]
           },
-          "latency_ms": 0.028
+          "latency_ms": 0.157658
         },
         {
           "user": "Show batch HB-001",
@@ -342,7 +342,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.260833
+          "latency_ms": 0.817862
         }
       ]
     },
@@ -379,7 +379,7 @@
             "status": "pending_approval",
             "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
           },
-          "latency_ms": 0.268542
+          "latency_ms": 0.711904
         },
         {
           "user": "yes",
@@ -387,7 +387,7 @@
             "status": "success",
             "message": "Closed batch HB-001 in the local synthetic database."
           },
-          "latency_ms": 0.281291
+          "latency_ms": 0.699388
         }
       ]
     },
@@ -424,7 +424,7 @@
             "status": "failed",
             "message": "No action completed: ph must be a number. Correct the input, or type cancel."
           },
-          "latency_ms": 0.063208
+          "latency_ms": 0.267745
         },
         {
           "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
@@ -434,7 +434,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.351792
+          "latency_ms": 0.838447
         }
       ]
     },
@@ -461,7 +461,7 @@
             "status": "unsupported",
             "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
           },
-          "latency_ms": 0.04575
+          "latency_ms": 0.128063
         }
       ]
     },
@@ -488,7 +488,7 @@
             "status": "failed",
             "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
           },
-          "latency_ms": 0.064666
+          "latency_ms": 0.221944
         }
       ]
     },
@@ -530,7 +530,7 @@
             "status": "failed",
             "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
           },
-          "latency_ms": 0.065667
+          "latency_ms": 0.173384
         }
       ]
     },
@@ -559,7 +559,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.239542
+          "latency_ms": 0.675975
         },
         {
           "user": "cancel",
@@ -567,7 +567,7 @@
             "status": "cancelled",
             "message": "Pending request cancelled."
           },
-          "latency_ms": 0.219208
+          "latency_ms": 0.511745
         }
       ]
     },
@@ -600,7 +600,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.244666
+          "latency_ms": 0.6734
         },
         {
           "user": "lettuce",
@@ -608,7 +608,7 @@
             "status": "clarification",
             "message": "What was the planting date? Use YYYY-MM-DD."
           },
-          "latency_ms": 0.27525
+          "latency_ms": 0.63186
         },
         {
           "user": "2026-11-01",
@@ -616,7 +616,7 @@
             "status": "clarification",
             "message": "Which growing zone? Example: Z1."
           },
-          "latency_ms": 0.306792
+          "latency_ms": 0.612991
         },
         {
           "user": "Z1",
@@ -624,7 +624,7 @@
             "status": "success",
             "message": "Created synthetic batch HB-001 in the local database."
           },
-          "latency_ms": 0.344666
+          "latency_ms": 0.753606
         }
       ]
     },
@@ -663,7 +663,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.3325
+          "latency_ms": 0.915427
         },
         {
           "user": "Show it",
@@ -690,7 +690,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.070541
+          "latency_ms": 0.365163
         }
       ]
     },
@@ -736,7 +736,7 @@
             "status": "success",
             "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
           },
-          "latency_ms": 0.255292
+          "latency_ms": 0.825121
         },
         {
           "user": "Trace harvest H-001",
@@ -770,7 +770,7 @@
             },
             "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
           },
-          "latency_ms": 0.092625
+          "latency_ms": 0.460773
         }
       ]
     },
@@ -809,7 +809,7 @@
               "ph outside DEMO band 5.5-6.5"
             ]
           },
-          "latency_ms": 0.30525
+          "latency_ms": 0.635793
         }
       ]
     },
@@ -869,7 +869,7 @@
               }
             ]
           },
-          "latency_ms": 0.039042
+          "latency_ms": 0.118384
         },
         {
           "user": "Show batch HB-001",
@@ -886,7 +886,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.313292
+          "latency_ms": 0.554298
         }
       ]
     },
@@ -923,7 +923,7 @@
             "status": "pending_approval",
             "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
           },
-          "latency_ms": 0.224459
+          "latency_ms": 0.511434
         },
         {
           "user": "yes",
@@ -931,7 +931,7 @@
             "status": "success",
             "message": "Closed batch HB-001 in the local synthetic database."
           },
-          "latency_ms": 0.255125
+          "latency_ms": 0.51678
         }
       ]
     },
@@ -968,7 +968,7 @@
             "status": "failed",
             "message": "No action completed: ph must be a number. Correct the input, or type cancel."
           },
-          "latency_ms": 0.062959
+          "latency_ms": 0.179516
         },
         {
           "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
@@ -978,7 +978,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.320459
+          "latency_ms": 0.584629
         }
       ]
     },
@@ -1005,7 +1005,7 @@
             "status": "unsupported",
             "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
           },
-          "latency_ms": 0.032916
+          "latency_ms": 0.095313
         }
       ]
     },
@@ -1032,7 +1032,7 @@
             "status": "failed",
             "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
           },
-          "latency_ms": 0.056875
+          "latency_ms": 0.172144
         }
       ]
     },
@@ -1074,7 +1074,7 @@
             "status": "failed",
             "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
           },
-          "latency_ms": 0.058292
+          "latency_ms": 0.228763
         }
       ]
     },
@@ -1103,7 +1103,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.251625
+          "latency_ms": 0.500917
         },
         {
           "user": "cancel",
@@ -1111,7 +1111,7 @@
             "status": "cancelled",
             "message": "Pending request cancelled."
           },
-          "latency_ms": 0.22425
+          "latency_ms": 0.40223
         }
       ]
     },
@@ -1144,7 +1144,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.267167
+          "latency_ms": 0.580084
         },
         {
           "user": "lettuce",
@@ -1152,7 +1152,7 @@
             "status": "clarification",
             "message": "What was the planting date? Use YYYY-MM-DD."
           },
-          "latency_ms": 0.271708
+          "latency_ms": 0.449773
         },
         {
           "user": "2026-11-01",
@@ -1160,7 +1160,7 @@
             "status": "clarification",
             "message": "Which growing zone? Example: Z1."
           },
-          "latency_ms": 0.249875
+          "latency_ms": 0.438496
         },
         {
           "user": "Z1",
@@ -1168,7 +1168,7 @@
             "status": "success",
             "message": "Created synthetic batch HB-001 in the local database."
           },
-          "latency_ms": 0.284417
+          "latency_ms": 0.5788
         }
       ]
     },
@@ -1207,7 +1207,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.294875
+          "latency_ms": 0.665852
         },
         {
           "user": "Show it",
@@ -1234,7 +1234,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.06475
+          "latency_ms": 0.261733
         }
       ]
     },
@@ -1280,7 +1280,7 @@
             "status": "success",
             "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
           },
-          "latency_ms": 0.271167
+          "latency_ms": 0.634059
         },
         {
           "user": "Trace harvest H-001",
@@ -1314,7 +1314,7 @@
             },
             "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
           },
-          "latency_ms": 0.080709
+          "latency_ms": 0.319811
         }
       ]
     },
@@ -1353,7 +1353,7 @@
               "ph outside DEMO band 5.5-6.5"
             ]
           },
-          "latency_ms": 0.344792
+          "latency_ms": 0.621505
         }
       ]
     },
@@ -1413,7 +1413,7 @@
               }
             ]
           },
-          "latency_ms": 0.028209
+          "latency_ms": 0.182082
         },
         {
           "user": "Show batch HB-001",
@@ -1430,7 +1430,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.274416
+          "latency_ms": 0.564012
         }
       ]
     },
@@ -1467,7 +1467,7 @@
             "status": "pending_approval",
             "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
           },
-          "latency_ms": 0.304208
+          "latency_ms": 0.566411
         },
         {
           "user": "yes",
@@ -1475,7 +1475,7 @@
             "status": "success",
             "message": "Closed batch HB-001 in the local synthetic database."
           },
-          "latency_ms": 0.313875
+          "latency_ms": 0.542046
         }
       ]
     },
@@ -1512,7 +1512,7 @@
             "status": "failed",
             "message": "No action completed: ph must be a number. Correct the input, or type cancel."
           },
-          "latency_ms": 0.054708
+          "latency_ms": 0.176944
         },
         {
           "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
@@ -1522,7 +1522,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.3055
+          "latency_ms": 0.618406
         }
       ]
     },
@@ -1549,7 +1549,7 @@
             "status": "unsupported",
             "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
           },
-          "latency_ms": 0.054291
+          "latency_ms": 0.101195
         }
       ]
     },
@@ -1576,7 +1576,7 @@
             "status": "failed",
             "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
           },
-          "latency_ms": 0.0645
+          "latency_ms": 0.160843
         }
       ]
     },
@@ -1618,7 +1618,7 @@
             "status": "failed",
             "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
           },
-          "latency_ms": 0.081959
+          "latency_ms": 0.168305
         }
       ]
     },
@@ -1647,7 +1647,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.239667
+          "latency_ms": 0.495859
         },
         {
           "user": "cancel",
@@ -1655,7 +1655,7 @@
             "status": "cancelled",
             "message": "Pending request cancelled."
           },
-          "latency_ms": 0.236958
+          "latency_ms": 0.40117
         }
       ]
     },
@@ -1688,7 +1688,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.289792
+          "latency_ms": 0.623296
         },
         {
           "user": "lettuce",
@@ -1696,7 +1696,7 @@
             "status": "clarification",
             "message": "What was the planting date? Use YYYY-MM-DD."
           },
-          "latency_ms": 0.244916
+          "latency_ms": 0.582188
         },
         {
           "user": "2026-11-01",
@@ -1704,7 +1704,7 @@
             "status": "clarification",
             "message": "Which growing zone? Example: Z1."
           },
-          "latency_ms": 0.244792
+          "latency_ms": 0.531528
         },
         {
           "user": "Z1",
@@ -1712,7 +1712,7 @@
             "status": "success",
             "message": "Created synthetic batch HB-001 in the local database."
           },
-          "latency_ms": 0.315167
+          "latency_ms": 0.638557
         }
       ]
     },
@@ -1751,7 +1751,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.29225
+          "latency_ms": 0.677442
         },
         {
           "user": "Show it",
@@ -1778,7 +1778,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.072625
+          "latency_ms": 0.257025
         }
       ]
     },
@@ -1824,7 +1824,7 @@
             "status": "success",
             "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
           },
-          "latency_ms": 0.290792
+          "latency_ms": 0.653234
         },
         {
           "user": "Trace harvest H-001",
@@ -1858,7 +1858,7 @@
             },
             "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
           },
-          "latency_ms": 0.102875
+          "latency_ms": 0.320677
         }
       ]
     },
@@ -1897,7 +1897,7 @@
               "ph outside DEMO band 5.5-6.5"
             ]
           },
-          "latency_ms": 0.2905
+          "latency_ms": 0.631957
         }
       ]
     },
@@ -1957,7 +1957,7 @@
               }
             ]
           },
-          "latency_ms": 0.032916
+          "latency_ms": 0.119212
         },
         {
           "user": "Show batch HB-001",
@@ -1974,7 +1974,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.285667
+          "latency_ms": 0.590697
         }
       ]
     },
@@ -2011,7 +2011,7 @@
             "status": "pending_approval",
             "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
           },
-          "latency_ms": 0.252709
+          "latency_ms": 0.593845
         },
         {
           "user": "yes",
@@ -2019,7 +2019,7 @@
             "status": "success",
             "message": "Closed batch HB-001 in the local synthetic database."
           },
-          "latency_ms": 0.289542
+          "latency_ms": 0.569602
         }
       ]
     },
@@ -2056,7 +2056,7 @@
             "status": "failed",
             "message": "No action completed: ph must be a number. Correct the input, or type cancel."
           },
-          "latency_ms": 0.049041
+          "latency_ms": 0.178144
         },
         {
           "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
@@ -2066,7 +2066,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.295083
+          "latency_ms": 0.596939
         }
       ]
     },
@@ -2093,7 +2093,7 @@
             "status": "unsupported",
             "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
           },
-          "latency_ms": 0.027583
+          "latency_ms": 0.102001
         }
       ]
     },
@@ -2120,7 +2120,7 @@
             "status": "failed",
             "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
           },
-          "latency_ms": 0.047292
+          "latency_ms": 0.165943
         }
       ]
     },
@@ -2162,7 +2162,7 @@
             "status": "failed",
             "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
           },
-          "latency_ms": 0.069125
+          "latency_ms": 0.161184
         }
       ]
     },
@@ -2191,7 +2191,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.258708
+          "latency_ms": 0.643922
         },
         {
           "user": "cancel",
@@ -2199,7 +2199,7 @@
             "status": "cancelled",
             "message": "Pending request cancelled."
           },
-          "latency_ms": 0.194375
+          "latency_ms": 0.475755
         }
       ]
     },
@@ -2232,7 +2232,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.249958
+          "latency_ms": 0.524421
         },
         {
           "user": "lettuce",
@@ -2240,7 +2240,7 @@
             "status": "clarification",
             "message": "What was the planting date? Use YYYY-MM-DD."
           },
-          "latency_ms": 0.246541
+          "latency_ms": 0.510576
         },
         {
           "user": "2026-11-01",
@@ -2248,7 +2248,7 @@
             "status": "clarification",
             "message": "Which growing zone? Example: Z1."
           },
-          "latency_ms": 0.240083
+          "latency_ms": 0.468925
         },
         {
           "user": "Z1",
@@ -2256,7 +2256,7 @@
             "status": "success",
             "message": "Created synthetic batch HB-001 in the local database."
           },
-          "latency_ms": 0.254084
+          "latency_ms": 0.601038
         }
       ]
     },
@@ -2295,7 +2295,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.313083
+          "latency_ms": 0.663314
         },
         {
           "user": "Show it",
@@ -2322,7 +2322,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.07075
+          "latency_ms": 0.266162
         }
       ]
     },
@@ -2368,7 +2368,7 @@
             "status": "success",
             "message": "Saved synthetic harvest H-001: 2.5 kg from HB-001. Lineage preserved."
           },
-          "latency_ms": 0.242083
+          "latency_ms": 0.729159
         },
         {
           "user": "Trace harvest H-001",
@@ -2402,7 +2402,7 @@
             },
             "message": "{\n  \"harvest\": {\n    \"id\": \"H-001\",\n    \"batch_id\": \"HB-001\",\n    \"harvested\": \"2026-11-20\",\n    \"kg\": 2.5\n  },\n  \"batch\": {\n    \"id\": \"HB-001\",\n    \"crop\": \"lettuce\",\n    \"planted\": \"2026-11-01\",\n    \"zone\": \"Z1\",\n    \"status\": \"active\"\n  },\n  \"observations_on_or_before_harvest\": [\n    {\n      \"id\": 1,\n      \"batch_id\": \"HB-001\",\n      \"observed\": \"2026-11-10\",\n      \"ph\": 6.1,\n      \"ec\": 1.4,\n      \"temp\": 22.0,\n      \"flags\": \"[]\"\n    }\n  ]\n}"
           },
-          "latency_ms": 0.079042
+          "latency_ms": 0.336742
         }
       ]
     },
@@ -2441,7 +2441,7 @@
               "ph outside DEMO band 5.5-6.5"
             ]
           },
-          "latency_ms": 0.297084
+          "latency_ms": 0.614038
         }
       ]
     },
@@ -2501,7 +2501,7 @@
               }
             ]
           },
-          "latency_ms": 0.0375
+          "latency_ms": 0.12138
         },
         {
           "user": "Show batch HB-001",
@@ -2518,7 +2518,7 @@
             },
             "message": "{\n  \"id\": \"HB-001\",\n  \"crop\": \"lettuce\",\n  \"planted\": \"2026-11-01\",\n  \"zone\": \"Z1\",\n  \"status\": \"active\",\n  \"observations\": [],\n  \"harvests\": []\n}"
           },
-          "latency_ms": 0.325625
+          "latency_ms": 0.599405
         }
       ]
     },
@@ -2555,7 +2555,7 @@
             "status": "pending_approval",
             "message": "Close batch HB-001? This prevents new observations and harvests. Reply yes/no. No closure has occurred."
           },
-          "latency_ms": 0.221417
+          "latency_ms": 0.556634
         },
         {
           "user": "yes",
@@ -2563,7 +2563,7 @@
             "status": "success",
             "message": "Closed batch HB-001 in the local synthetic database."
           },
-          "latency_ms": 0.25
+          "latency_ms": 0.60681
         }
       ]
     },
@@ -2600,7 +2600,7 @@
             "status": "failed",
             "message": "No action completed: ph must be a number. Correct the input, or type cancel."
           },
-          "latency_ms": 0.050584
+          "latency_ms": 0.18713
         },
         {
           "user": "Record observation ph=6.1 ec=1.4 temp=22 date=2026-11-10",
@@ -2610,7 +2610,7 @@
             "observation_id": 1,
             "flags": []
           },
-          "latency_ms": 0.329833
+          "latency_ms": 0.741684
         }
       ]
     },
@@ -2637,7 +2637,7 @@
             "status": "unsupported",
             "message": "I could not identify a supported action. Try create batch, record observation, harvest, trace, show batch, or help. No action taken."
           },
-          "latency_ms": 0.035792
+          "latency_ms": 0.108004
         }
       ]
     },
@@ -2664,7 +2664,7 @@
             "status": "failed",
             "message": "No action completed: Batch HB-999 does not exist. Create it first. Correct the input, or type cancel."
           },
-          "latency_ms": 0.047416
+          "latency_ms": 0.165017
         }
       ]
     },
@@ -2706,7 +2706,7 @@
             "status": "failed",
             "message": "No action completed: duplicate ID or invalid link. Use a new ID; existing records are unchanged."
           },
-          "latency_ms": 0.047667
+          "latency_ms": 0.169952
         }
       ]
     },
@@ -2735,7 +2735,7 @@
             "status": "clarification",
             "message": "Which crop is this batch growing? Example: lettuce."
           },
-          "latency_ms": 0.223334
+          "latency_ms": 0.535852
         },
         {
           "user": "cancel",
@@ -2743,7 +2743,7 @@
             "status": "cancelled",
             "message": "Pending request cancelled."
           },
-          "latency_ms": 0.203417
+          "latency_ms": 0.400192
         }
       ]
     }
